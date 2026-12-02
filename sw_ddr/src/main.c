@@ -26,6 +26,8 @@
 #define GTIMER_CTRL 0xF8F00208U
 #define THRESHOLD 128
 #define NUM_WORDS 25
+#define IMAGE_PIXELS 784
+#define WORD_BITS 32
 
 #define FLUSH_CACHE 1  // Set to 0 for the stale-data experiment.
 
@@ -39,11 +41,11 @@ void init_timer(void)
     Xil_Out32(GTIMER_CTRL, 1);
 
     // Use the Cortex-A9 cycle counter to calibrate the global timer.
-    u32 value = 5;
-    asm volatile("mcr p15, 0, %0, c9, c12, 0" :: "r"(value));
+    u32 counter_control = 5;  // Enable counting and reset the cycle counter.
+    asm volatile("mcr p15, 0, %0, c9, c12, 0" :: "r"(counter_control));
 
-    value = 1U << 31;
-    asm volatile("mcr p15, 0, %0, c9, c12, 1" :: "r"(value));
+    counter_control = 1U << 31;  // Bit 31 enables the cycle counter.
+    asm volatile("mcr p15, 0, %0, c9, c12, 1" :: "r"(counter_control));
 
     XTime start, end;
     u32 cpu_start, cpu_end;
@@ -80,10 +82,10 @@ void prepare_image(int image_index)
         image_ddr[w] = 0;
     }
 
-    for (int p = 0; p < 784; p++) {
-        if (test_img[image_index][p] >= THRESHOLD) {
-            int word = p / 32;
-            int bit = p % 32;
+    for (int pixel = 0; pixel < IMAGE_PIXELS; pixel++) {
+        if (test_img[image_index][pixel] >= THRESHOLD) {
+            int word = pixel / WORD_BITS;
+            int bit = pixel % WORD_BITS;
             image_ddr[word] |= 1U << bit;
         }
     }

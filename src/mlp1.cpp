@@ -5,37 +5,37 @@ static const Poly_coeff_t coeff[kNumActivationFunctions][POLY_ORDER + 1] = {
     { 0, 0, 0 }
 };
 
-void mlp_core(ap_uint<800> bits, out_t a2[N_OUT])
+void mlp_core(ap_uint<800> bits, out_t scores[N_OUT])
 {
-  hid_t a1[N_HID];
+  hid_t hidden[N_HID];
 
-  NEURON: for (int n = 0; n < N_HID + N_OUT; n++) {
-      acc1_t acc;
+  NEURON: for (int neuron = 0; neuron < N_HID + N_OUT; neuron++) {
+      acc1_t sum;
 
-      if (n < N_HID) {
-          acc = b1[n];
-          L1_MAC: for (int j = 0; j < N_IN; j++) {
+      if (neuron < N_HID) {
+          sum = b1[neuron];
+          L1_MAC: for (int input_index = 0; input_index < N_IN; input_index++) {
               #pragma HLS PIPELINE II=1
-              input_t xj = bits[j] ? input_t(1.0) : input_t(0.0);
-              acc += W1[n][j] * xj;
+              input_t pixel = bits[input_index] ? input_t(1.0) : input_t(0.0);
+              sum += W1[neuron][input_index] * pixel;
           }
       } else {
-          int k = n - N_HID;
-          acc = b2[k];
+          int digit = neuron - N_HID;
+          sum = b2[digit];
           L2_MAC: for (int j = 0; j < N_HID; j++) {
               #pragma HLS PIPELINE II=1
-              acc += W2[k][j] * a1[j];
+              sum += W2[digit][j] * hidden[j];
           }
       }
 
-      if (acc > 7) acc = 7;
-      else if (acc < -8) acc = -8;
+      if (sum > 7) sum = 7;
+      else if (sum < -8) sum = -8;
 
       // One call here lets both layers share the sigmoid hardware.
       NL_out_arg_t out;
-      Activation(SIGMOID, coeff, acc, &out);
+      Activation(SIGMOID, coeff, sum, &out);
 
-      if (n < N_HID) a1[n] = out;
-      else a2[n - N_HID] = out;
+      if (neuron < N_HID) hidden[neuron] = out;
+      else scores[neuron - N_HID] = out;
   }
 }

@@ -11,6 +11,9 @@
 #define AP_START 0x01
 #define AP_DONE  0x02
 #define THRESH   128
+#define IMAGE_PIXELS 784
+#define WORD_BITS 32
+#define IMAGE_WORDS 25
 #define TIMER_CTRL 0xF8F00208
 
 double to_us(XTime ticks)
@@ -20,7 +23,7 @@ double to_us(XTime ticks)
 
 int main(void)
 {
-    unsigned int words[25];
+    unsigned int words[IMAGE_WORDS];
     int correct = 0;
     XTime start, packed, image_sent, done, end;
     XTime sum_write = 0, sum_compute = 0, sum_total = 0;
@@ -31,21 +34,23 @@ int main(void)
     for (int i = 0; i < N_IMG; i++) {
         XTime_GetTime(&start);
 
-        for (int w = 0; w < 25; w++) {
-            unsigned int value = 0;
+        for (int word = 0; word < IMAGE_WORDS; word++) {
+            unsigned int packed_word = 0;
             unsigned int mask = 1;
-            for (int b = 0; b < 32; b++) {
-                int pixel = w * 32 + b;
-                if (pixel < 784 && test_img[i][pixel] >= THRESH)
-                    value += mask;
+            for (int bit = 0; bit < WORD_BITS; bit++) {
+                int pixel = word * WORD_BITS + bit;
+                if (pixel < IMAGE_PIXELS && test_img[i][pixel] >= THRESH) {
+                    packed_word += mask;
+                }
                 mask *= 2;
             }
-            words[w] = value;
+            words[word] = packed_word;
         }
         XTime_GetTime(&packed);
 
-        for (int w = 0; w < 25; w++)
-            Xil_Out32(MLP_BASE + REG_IMG + 4 * w, words[w]);
+        for (int word = 0; word < IMAGE_WORDS; word++) {
+            Xil_Out32(MLP_BASE + REG_IMG + 4 * word, words[word]);
+        }
         XTime_GetTime(&image_sent);
 
         Xil_Out32(MLP_BASE + REG_CTRL, AP_START);

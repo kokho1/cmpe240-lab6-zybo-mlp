@@ -1,4 +1,3 @@
-#pragma once
 #ifndef MLP_H
 #define MLP_H
 #include "activation.h"
@@ -19,7 +18,7 @@ typedef NL_out_arg_t    hid_t;     // a1 = sigmoid output
 typedef NL_out_arg_t    out_t;     // a2 = sigmoid output
 #include "weights.h"
 
-void mlp_core(ap_uint<800> bits, out_t a2[N_OUT]);
+void mlp_core(ap_uint<800> bits, out_t scores[N_OUT]);
 void mlp_top(ap_uint<32> img[25], ap_uint<32> *pred);
 
 #endif

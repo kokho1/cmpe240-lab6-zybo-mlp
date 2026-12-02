@@ -1,41 +1,41 @@
 #include "mlp.h"
+#include <cstdlib>
 #include <fstream>
 #include <iostream>
-#include <cstdlib>
 
-// Number of test images: 5000 by default (C simulation),
-// or the number given on the command line (co-simulation uses 20).
 int main(int argc, char **argv)
 {
-    int n_test = 5000;
-    if (argc > 1) n_test = atoi(argv[1]);
+    int count = 5000;
+    if (argc > 1) count = std::atoi(argv[1]);
+    if (count < 1) return 1;
 
-    std::ifstream ifx("x_test.dat");
-    std::ifstream ify("y_test.dat");
-
+    std::ifstream images("x_test.dat");
+    std::ifstream labels("y_test.dat");
     int correct = 0;
 
-    for (int n = 0; n < n_test; n++) {
-        // binarize and pack: pixel p -> word p/32, bit p%32
+    for (int i = 0; i < count; i++) {
         ap_uint<32> img[25];
-        for (int w = 0; w < 25; w++) img[w] = 0;
-
-        for (int j = 0; j < N_IN; j++) {
-            int pix;
-            ifx >> pix;
-            if (pix >= THRESH) img[j / 32][j % 32] = 1;
+        for (int word = 0; word < 25; word++) img[word] = 0;
+        for (int p = 0; p < N_IN; p++) {
+            int pixel;
+            if (!(images >> pixel)) {
+                std::cerr << "Missing pixels for image " << i << '\n';
+                return 1;
+            }
+            if (pixel >= THRESH) img[p / 32][p % 32] = 1;
         }
 
         int label;
-        ify >> label;
-
+        if (!(labels >> label)) {
+            std::cerr << "Missing label for image " << i << '\n';
+            return 1;
+        }
         ap_uint<32> pred;
         mlp_top(img, &pred);
-
-        if ((int)pred == label) correct++;
+        if (pred == label) correct++;
     }
 
-    float accuracy = (float)correct / n_test * 100.0;
-    std::cout << "Images: " << n_test << "  Accuracy: " << accuracy << "%" << std::endl;
+    float accuracy = (float)correct / count * 100.0;
+    std::cout << "Images: " << count << "  Accuracy: " << accuracy << "%\n";
     return 0;
 }
