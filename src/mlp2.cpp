@@ -1,43 +1,37 @@
 #include "mlp.h"
 
-// MLP2 (Solution 2)
-// Layer 1: 16 lanes (16 multiplies per cycle), one neuron at a time
-// Layer 2: 5 lanes
-// One shared Activation
-
-static const Poly_coeff_t coeff[kNumActivationFunctions][POLY_ORDER+1] = {
-    { 0.50548498, 0.25716315, -0.03532942 },   // SIGMOID
-    { 0, 0, 0 }                                // TANH (not used)
+static const Poly_coeff_t coeff[kNumActivationFunctions][POLY_ORDER + 1] = {
+    { 0.50548498, 0.25716315, -0.03532942 },
+    { 0, 0, 0 }
 };
 
 void mlp_core(ap_uint<800> bits, out_t a2[N_OUT])
 {
   #pragma HLS ARRAY_PARTITION variable=W1 cyclic factor=16 dim=2
-  #pragma HLS ARRAY_PARTITION variable=W2 cyclic factor=5  dim=2
+  #pragma HLS ARRAY_PARTITION variable=W2 cyclic factor=5 dim=2
 
   hid_t a1[N_HID];
   #pragma HLS ARRAY_PARTITION variable=a1 cyclic factor=5
 
-  NEURON: for (int n = 0; n < N_HID + N_OUT; n++) {      // 35 neurons
+  NEURON: for (int n = 0; n < N_HID + N_OUT; n++) {
       acc1_t acc;
 
-      if (n < N_HID) {                                    // hidden neuron
+      if (n < N_HID) {
           acc = b1[n];
-          ap_uint<800> sh = bits;                         // fresh copy of the image for this neuron
-          L1_MAC: for (int j = 0; j < N_IN; j += 16) {    // 49 iterations
+          ap_uint<800> sh = bits;
+          L1_MAC: for (int j = 0; j < N_IN; j += 16) {
               #pragma HLS PIPELINE II=1
-              ap_uint<16> chunk = sh.range(15, 0);        // pixels j .. j+15
-              sh = sh >> 16;                              // next 16 pixels move down
+              ap_uint<16> chunk = sh.range(15, 0);
+              sh = sh >> 16;
               acc1_t psum = 0;
               L1_PAR: for (int k = 0; k < 16; k++) {
                   #pragma HLS UNROLL
                   input_t xk = chunk[k] ? input_t(1.0) : input_t(0.0);
-                  psum += W1[n][j+k] * xk;                // 16 multiplies, summed into psum
+                  psum += W1[n][j + k] * xk;
               }
-              acc += psum;                                // only ONE add touches acc
+              acc += psum;
           }
-      }
-      else {                                              // output neuron
+      } else {
           int k = n - N_HID;
           acc = b2[k];
           L2_MAC: for (int j = 0; j < N_HID; j++) {
@@ -50,10 +44,11 @@ void mlp_core(ap_uint<800> bits, out_t a2[N_OUT])
       if (acc > 7) acc = 7;
       else if (acc < -8) acc = -8;
 
+      // One call here lets both layers share the sigmoid hardware.
       NL_out_arg_t out;
-      Activation(SIGMOID, coeff, acc, &out);              // the ONE call site
+      Activation(SIGMOID, coeff, acc, &out);
 
       if (n < N_HID) a1[n] = out;
-      else           a2[n - N_HID] = out;
+      else a2[n - N_HID] = out;
   }
 }
