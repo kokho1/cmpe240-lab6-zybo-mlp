@@ -1,0 +1,21 @@
+# Keep generated tool workspaces out of version control.
+/.Xil/
+/logs/
+/vivado*.log
+/vivado*.jou
+/dfx_runtime.txt
+/xsdb
+/sol[0-9]/*/*
+/ddr/*/*
+*.hlscompile_summary
+*.hlsrun_*_summary
+/vitis_ws_*/*
+!/vitis_ws_*/app_*/
+/vitis_ws_*/app_*/*
+!/vitis_ws_*/app_*/src/
+/vivado/hw_*/*
+!/vivado/hw_*/*.xpr
+!/vivado/hw_*/*.srcs/
+*.dcp
+*.pb
+__pycache__/
