@@ -15,9 +15,6 @@ sol = sys.argv[1] if len(sys.argv) > 1 else "sol1"
 root = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 xsa = os.path.join(root, "vivado", sol + ".xsa")
 src = os.path.join(root, "sw", "src")
-if sol == "sol4":
-    # Use the same board benchmark as Solution 3 for timing comparisons.
-    src = os.path.join(root, "vitis_ws_sol3", "app_sol3", "src")
 ws = os.path.join(root, "vitis_ws_" + sol)
 
 if not os.path.exists(xsa):
