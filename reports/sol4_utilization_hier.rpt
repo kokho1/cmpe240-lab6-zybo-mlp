@@ -1,0 +1,68 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Tue Dec  1 08:50:00 2026
+| Host         : DESKTOP-K4LEPQJ running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file C:/Users/pries/q4lane/dual/reports/design_utilization_hier.rpt
+| Design       : design_1_wrapper
+| Device       : xc7z010clg400-1
+| Speed File   : -1
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++----------------------------------------------------+------------------------------------------------------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+|                      Instance                      |                                                Module                                                | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++----------------------------------------------------+------------------------------------------------------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+| design_1_wrapper                                   |                                                                                                (top) |       3446 |       3194 |      96 |  156 | 3713 |      1 |     28 |          9 |
+|   design_1_i                                       |                                                                                             design_1 |       3446 |       3194 |      96 |  156 | 3713 |      1 |     28 |          9 |
+|     ps7_axi_periph                                 |                                                                            design_1_ps7_axi_periph_0 |        362 |        303 |       0 |   59 |  426 |      0 |      0 |          0 |
+|       s00_couplers                                 |                                                                             s00_couplers_imp_191Y7O8 |        362 |        303 |       0 |   59 |  426 |      0 |      0 |          0 |
+|         auto_pc                                    |                                                                design_1_ps7_axi_periph_imp_auto_pc_0 |        362 |        303 |       0 |   59 |  426 |      0 |      0 |          0 |
+|           inst                                     |          design_1_ps7_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_37_axi_protocol_converter |        362 |        303 |       0 |   59 |  426 |      0 |      0 |          0 |
+|             gen_axilite.gen_b2s_conv.axilite_b2s   |                             design_1_ps7_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_37_b2s |        362 |        303 |       0 |   59 |  426 |      0 |      0 |          0 |
+|               WR.aw_channel_0                      |                  design_1_ps7_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_37_b2s_aw_channel |         71 |         71 |       0 |    0 |   74 |      0 |      0 |          0 |
+|                 cmd_translator_0                   |              design_1_ps7_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_37_b2s_cmd_translator |         31 |         31 |       0 |    0 |   56 |      0 |      0 |          0 |
+|               RD.ar_channel_0                      |                  design_1_ps7_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_37_b2s_ar_channel |         62 |         62 |       0 |    0 |   70 |      0 |      0 |          0 |
+|                 cmd_translator_0                   |            design_1_ps7_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_37_b2s_cmd_translator_1 |         30 |         30 |       0 |    0 |   56 |      0 |      0 |          0 |
+|               RD.r_channel_0                       |                   design_1_ps7_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_37_b2s_r_channel |         59 |         14 |       0 |   45 |   24 |      0 |      0 |          0 |
+|               SI_REG                               |                  design_1_ps7_axi_periph_imp_auto_pc_0_axi_register_slice_v2_1_36_axi_register_slice |        139 |        139 |       0 |    0 |  240 |      0 |      0 |          0 |
+|                 ar.ar_pipe                         |                 design_1_ps7_axi_periph_imp_auto_pc_0_axi_register_slice_v2_1_36_axic_register_slice |         49 |         49 |       0 |    0 |   58 |      0 |      0 |          0 |
+|                 aw.aw_pipe                         |               design_1_ps7_axi_periph_imp_auto_pc_0_axi_register_slice_v2_1_36_axic_register_slice_0 |         53 |         53 |       0 |    0 |   60 |      0 |      0 |          0 |
+|                 r.r_pipe                           | design_1_ps7_axi_periph_imp_auto_pc_0_axi_register_slice_v2_1_36_axic_register_slice__parameterized2 |         27 |         27 |       0 |    0 |   92 |      0 |      0 |          0 |
+|     mlp_top_0                                      |                                                                                 design_1_mlp_top_0_0 |       3067 |       2875 |      96 |   96 | 3254 |      1 |     28 |          9 |
+|       inst                                         |                                                                         design_1_mlp_top_0_0_mlp_top |       3067 |       2875 |      96 |   96 | 3254 |      1 |     28 |          9 |
+|         grp_mlp_top_Pipeline_UNPACK_fu_139         |                                                 design_1_mlp_top_0_0_mlp_top_mlp_top_Pipeline_UNPACK |        816 |        816 |       0 |    0 |  825 |      0 |      0 |          0 |
+|           (grp_mlp_top_Pipeline_UNPACK_fu_139)     |                                                 design_1_mlp_top_0_0_mlp_top_mlp_top_Pipeline_UNPACK |          0 |          0 |       0 |    0 |  823 |      0 |      0 |          0 |
+|           partset_800ns_800ns_32ns_10ns_800_1_1_U1 |                                   design_1_mlp_top_0_0_mlp_top_partset_800ns_800ns_32ns_10ns_800_1_1 |        804 |        804 |       0 |    0 |    0 |      0 |      0 |          0 |
+|         CTRL_s_axi_U                               |                                                              design_1_mlp_top_0_0_mlp_top_CTRL_s_axi |         49 |         49 |       0 |    0 |   62 |      1 |      0 |          0 |
+|           (CTRL_s_axi_U)                           |                                                              design_1_mlp_top_0_0_mlp_top_CTRL_s_axi |         34 |         34 |       0 |    0 |   62 |      0 |      0 |          0 |
+|         grp_mlp_core_fu_146                        |                                                                design_1_mlp_top_0_0_mlp_top_mlp_core |       2160 |       1984 |      80 |   96 | 2284 |      0 |     28 |          9 |
+|           grp_mlp_core_Pipeline_L2_ALL_fu_190      |                                                design_1_mlp_top_0_0_mlp_top_mlp_core_Pipeline_L2_ALL |        268 |        253 |       0 |   15 |  345 |      0 |      0 |          7 |
+|             (grp_mlp_core_Pipeline_L2_ALL_fu_190)  |                                                design_1_mlp_top_0_0_mlp_top_mlp_core_Pipeline_L2_ALL |        149 |        134 |       0 |   15 |  284 |      0 |      0 |          0 |
+|           grp_mlp_core_Pipeline_L1_ALL_fu_116      |                                                design_1_mlp_top_0_0_mlp_top_mlp_core_Pipeline_L1_ALL |       1811 |       1730 |       0 |   81 | 1933 |      0 |     28 |          2 |
+|             (grp_mlp_core_Pipeline_L1_ALL_fu_116)  |                                                design_1_mlp_top_0_0_mlp_top_mlp_core_Pipeline_L1_ALL |        794 |        713 |       0 |   81 | 1916 |      0 |      0 |          0 |
+|             p_ZL3W1r_10_U                          |                     design_1_mlp_top_0_0_mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_10_ROM_2P_BRAM_1R |         72 |         72 |       0 |    0 |    0 |      0 |      1 |          0 |
+|             p_ZL3W1r_12_U                          |                     design_1_mlp_top_0_0_mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_12_ROM_2P_BRAM_1R |         72 |         72 |       0 |    0 |    0 |      0 |      1 |          0 |
+|             p_ZL3W1r_14_U                          |                     design_1_mlp_top_0_0_mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_14_ROM_2P_BRAM_1R |         70 |         70 |       0 |    0 |    0 |      0 |      1 |          0 |
+|             p_ZL3W1r_16_U                          |                     design_1_mlp_top_0_0_mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_16_ROM_2P_BRAM_1R |         70 |         70 |       0 |    0 |    0 |      0 |      1 |          0 |
+|             p_ZL3W1r_18_U                          |                     design_1_mlp_top_0_0_mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_18_ROM_2P_BRAM_1R |         70 |         70 |       0 |    0 |    0 |      0 |      1 |          0 |
+|             p_ZL3W1r_20_U                          |                     design_1_mlp_top_0_0_mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_20_ROM_2P_BRAM_1R |         70 |         70 |       0 |    0 |    0 |      0 |      1 |          0 |
+|             p_ZL3W1r_22_U                          |                     design_1_mlp_top_0_0_mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_22_ROM_2P_BRAM_1R |         70 |         70 |       0 |    0 |    0 |      0 |      1 |          0 |
+|             p_ZL3W1r_24_U                          |                     design_1_mlp_top_0_0_mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_24_ROM_2P_BRAM_1R |         72 |         72 |       0 |    0 |    0 |      0 |      1 |          0 |
+|             p_ZL3W1r_2_U                           |                      design_1_mlp_top_0_0_mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_2_ROM_2P_BRAM_1R |         74 |         74 |       0 |    0 |    0 |      0 |      1 |          0 |
+|             p_ZL3W1r_4_U                           |                      design_1_mlp_top_0_0_mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_4_ROM_2P_BRAM_1R |         67 |         67 |       0 |    0 |    0 |      0 |      1 |          0 |
+|             p_ZL3W1r_6_U                           |                      design_1_mlp_top_0_0_mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_6_ROM_2P_BRAM_1R |         70 |         70 |       0 |    0 |    0 |      0 |      1 |          0 |
+|             p_ZL3W1r_8_U                           |                      design_1_mlp_top_0_0_mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_8_ROM_2P_BRAM_1R |         72 |         72 |       0 |    0 |    0 |      0 |      1 |          0 |
++----------------------------------------------------+------------------------------------------------------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

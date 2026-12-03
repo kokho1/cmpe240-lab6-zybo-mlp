@@ -1,0 +1,10 @@
+INFO: [SIM 2] *************** CSIM start ***************
+INFO: [SIM 4] CSIM will launch CLANG as the compiler.
+   Compiling ../../../../src/check.cpp in release mode
+   Compiling ../../../../src/wrapper.cpp in release mode
+   Compiling ../../../../src/activation.cpp in release mode
+   Compiling ../../../../src/core.cpp in release mode
+   Generating csim.exe
+Images: 5000  Accuracy: 92%
+INFO: [SIM 1] CSim done with 0 errors.
+INFO: [SIM 3] *************** CSIM finish ***************

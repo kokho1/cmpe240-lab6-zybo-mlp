@@ -1,0 +1,241 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/axi_tb.sv" into library work
+INFO: [VRFC 10-311] analyzing module axi_lite_tb
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_CTRL_s_axi.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_CTRL_s_axi
+INFO: [VRFC 10-311] analyzing module mlp_top_CTRL_s_axi_ram
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_flow_control_loop_pipe_sequential_init.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_flow_control_loop_pipe_sequential_init
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_mac_muladd_16s_13s_24ns_28_4_1.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_mac_muladd_16s_13s_24ns_28_4_1_DSP48_0
+INFO: [VRFC 10-311] analyzing module mlp_top_mac_muladd_16s_13s_24ns_28_4_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_mac_muladd_16s_15s_32s_32_4_1.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_mac_muladd_16s_15s_32s_32_4_1_DSP48_0
+INFO: [VRFC 10-311] analyzing module mlp_top_mac_muladd_16s_15s_32s_32_4_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_mac_muladd_16s_16s_32ns_32_4_1.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_mac_muladd_16s_16s_32ns_32_4_1_DSP48_0
+INFO: [VRFC 10-311] analyzing module mlp_top_mac_muladd_16s_16s_32ns_32_4_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_mac_muladd_16s_16s_32s_32_4_1.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_mac_muladd_16s_16s_32s_32_4_1_DSP48_0
+INFO: [VRFC 10-311] analyzing module mlp_top_mac_muladd_16s_16s_32s_32_4_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_mac_muladd_16s_9s_23ns_25_4_1.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_mac_muladd_16s_9s_23ns_25_4_1_DSP48_0
+INFO: [VRFC 10-311] analyzing module mlp_top_mac_muladd_16s_9s_23ns_25_4_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_mlp_core_a1_RAM_AUTO_1R1W.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_mlp_core_a1_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_mlp_core_Pipeline_L1_ALL_b1_ROM_AUTO_1R.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_mlp_core_Pipeline_L1_ALL_b1_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_0_ROM_2P_BRAM_1R.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_0_ROM_2P_BRAM_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_1_ROM_2P_BRAM_1R.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_1_ROM_2P_BRAM_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_10_ROM_2P_BRAM_1R.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_10_ROM_2P_BRAM_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_11_ROM_2P_BRAM_1R.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_11_ROM_2P_BRAM_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_12_ROM_2P_BRAM_1R.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_12_ROM_2P_BRAM_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_13_ROM_2P_BRAM_1R.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_13_ROM_2P_BRAM_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_14_ROM_2P_BRAM_1R.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_14_ROM_2P_BRAM_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_15_ROM_2P_BRAM_1R.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_15_ROM_2P_BRAM_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_16_ROM_2P_BRAM_1R.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_16_ROM_2P_BRAM_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_17_ROM_2P_BRAM_1R.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_17_ROM_2P_BRAM_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_18_ROM_2P_BRAM_1R.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_18_ROM_2P_BRAM_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_19_ROM_2P_BRAM_1R.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_19_ROM_2P_BRAM_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_2_ROM_2P_BRAM_1R.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_2_ROM_2P_BRAM_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_20_ROM_2P_BRAM_1R.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_20_ROM_2P_BRAM_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_21_ROM_2P_BRAM_1R.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_21_ROM_2P_BRAM_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_22_ROM_2P_BRAM_1R.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_22_ROM_2P_BRAM_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_23_ROM_2P_BRAM_1R.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_23_ROM_2P_BRAM_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_24_ROM_2P_BRAM_1R.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_24_ROM_2P_BRAM_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_25_ROM_2P_BRAM_1R.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_25_ROM_2P_BRAM_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_26_ROM_2P_BRAM_1R.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_26_ROM_2P_BRAM_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_27_ROM_2P_BRAM_1R.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_27_ROM_2P_BRAM_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_3_ROM_2P_BRAM_1R.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_3_ROM_2P_BRAM_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_4_ROM_2P_BRAM_1R.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_4_ROM_2P_BRAM_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_5_ROM_2P_BRAM_1R.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_5_ROM_2P_BRAM_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_6_ROM_2P_BRAM_1R.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_6_ROM_2P_BRAM_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_7_ROM_2P_BRAM_1R.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_7_ROM_2P_BRAM_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_8_ROM_2P_BRAM_1R.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_8_ROM_2P_BRAM_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_9_ROM_2P_BRAM_1R.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_mlp_core_Pipeline_L1_ALL_p_ZL3W1r_9_ROM_2P_BRAM_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_mlp_core_Pipeline_L1_ALL.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_mlp_core_Pipeline_L1_ALL
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_mlp_core_Pipeline_L2_ALL_b2_ROM_AUTO_1R.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_mlp_core_Pipeline_L2_ALL_b2_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_mlp_core_Pipeline_L2_ALL_p_ZL3W2r_0_ROM_AUTO_1R.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_mlp_core_Pipeline_L2_ALL_p_ZL3W2r_0_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_mlp_core_Pipeline_L2_ALL_p_ZL3W2r_1_ROM_AUTO_1R.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_mlp_core_Pipeline_L2_ALL_p_ZL3W2r_1_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_mlp_core_Pipeline_L2_ALL_p_ZL3W2r_2_ROM_AUTO_1R.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_mlp_core_Pipeline_L2_ALL_p_ZL3W2r_2_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_mlp_core_Pipeline_L2_ALL_p_ZL3W2r_3_ROM_AUTO_1R.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_mlp_core_Pipeline_L2_ALL_p_ZL3W2r_3_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_mlp_core_Pipeline_L2_ALL_p_ZL3W2r_4_ROM_AUTO_1R.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_mlp_core_Pipeline_L2_ALL_p_ZL3W2r_4_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_mlp_core_Pipeline_L2_ALL.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_mlp_core_Pipeline_L2_ALL
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_mlp_core.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_mlp_core
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_mlp_top_Pipeline_ARGMAX.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_mlp_top_Pipeline_ARGMAX
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_mlp_top_Pipeline_UNPACK.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_mlp_top_Pipeline_UNPACK
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_mul_16s_16s_32_1_1.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_mul_16s_16s_32_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_partset_800ns_800ns_32ns_10ns_800_1_1.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_partset_800ns_800ns_32ns_10ns_800_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top_y_RAM_AUTO_1R1W.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top_y_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/pries/q4lane/dual/design/hls/syn/verilog/mlp_top.v" into library work
+INFO: [VRFC 10-311] analyzing module mlp_top
+Vivado Simulator v2025.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/AMDDesignTools/2025.2/Vivado/bin/unwrapped/win64.o/xelab.exe work.axi_lite_tb -s boardcheck 
+Multi-threading is on. Using 14 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+WARNING: [VRFC 10-3645] port 'interrupt' remains unconnected for this instance [C:/Users/pries/q4lane/axi_tb.sv:11]
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.mlp_top_y_RAM_AUTO_1R1W
+Compiling module work.mlp_top_partset_800ns_800ns_32ns...
+Compiling module work.mlp_top_flow_control_loop_pipe_s...
+Compiling module work.mlp_top_mlp_top_Pipeline_UNPACK
+Compiling module work.mlp_top_mlp_core_a1_RAM_AUTO_1R1...
+Compiling module work.mlp_top_mlp_core_Pipeline_L1_ALL...
+Compiling module work.mlp_top_mlp_core_Pipeline_L1_ALL...
+Compiling module work.mlp_top_mlp_core_Pipeline_L1_ALL...
+Compiling module work.mlp_top_mlp_core_Pipeline_L1_ALL...
+Compiling module work.mlp_top_mlp_core_Pipeline_L1_ALL...
+Compiling module work.mlp_top_mlp_core_Pipeline_L1_ALL...
+Compiling module work.mlp_top_mlp_core_Pipeline_L1_ALL...
+Compiling module work.mlp_top_mlp_core_Pipeline_L1_ALL...
+Compiling module work.mlp_top_mlp_core_Pipeline_L1_ALL...
+Compiling module work.mlp_top_mlp_core_Pipeline_L1_ALL...
+Compiling module work.mlp_top_mlp_core_Pipeline_L1_ALL...
+Compiling module work.mlp_top_mlp_core_Pipeline_L1_ALL...
+Compiling module work.mlp_top_mlp_core_Pipeline_L1_ALL...
+Compiling module work.mlp_top_mlp_core_Pipeline_L1_ALL...
+Compiling module work.mlp_top_mlp_core_Pipeline_L1_ALL...
+Compiling module work.mlp_top_mlp_core_Pipeline_L1_ALL...
+Compiling module work.mlp_top_mlp_core_Pipeline_L1_ALL...
+Compiling module work.mlp_top_mlp_core_Pipeline_L1_ALL...
+Compiling module work.mlp_top_mlp_core_Pipeline_L1_ALL...
+Compiling module work.mlp_top_mlp_core_Pipeline_L1_ALL...
+Compiling module work.mlp_top_mlp_core_Pipeline_L1_ALL...
+Compiling module work.mlp_top_mlp_core_Pipeline_L1_ALL...
+Compiling module work.mlp_top_mlp_core_Pipeline_L1_ALL...
+Compiling module work.mlp_top_mlp_core_Pipeline_L1_ALL...
+Compiling module work.mlp_top_mlp_core_Pipeline_L1_ALL...
+Compiling module work.mlp_top_mlp_core_Pipeline_L1_ALL...
+Compiling module work.mlp_top_mlp_core_Pipeline_L1_ALL...
+Compiling module work.mlp_top_mlp_core_Pipeline_L1_ALL...
+Compiling module work.mlp_top_mlp_core_Pipeline_L1_ALL...
+Compiling module work.mlp_top_mac_muladd_16s_9s_23ns_2...
+Compiling module work.mlp_top_mac_muladd_16s_9s_23ns_2...
+Compiling module work.mlp_top_mac_muladd_16s_13s_24ns_...
+Compiling module work.mlp_top_mac_muladd_16s_13s_24ns_...
+Compiling module work.mlp_top_mlp_core_Pipeline_L1_ALL
+Compiling module work.mlp_top_mlp_core_Pipeline_L2_ALL...
+Compiling module work.mlp_top_mlp_core_Pipeline_L2_ALL...
+Compiling module work.mlp_top_mlp_core_Pipeline_L2_ALL...
+Compiling module work.mlp_top_mlp_core_Pipeline_L2_ALL...
+Compiling module work.mlp_top_mlp_core_Pipeline_L2_ALL...
+Compiling module work.mlp_top_mlp_core_Pipeline_L2_ALL...
+Compiling module work.mlp_top_mul_16s_16s_32_1_1(NUM_S...
+Compiling module work.mlp_top_mac_muladd_16s_16s_32s_3...
+Compiling module work.mlp_top_mac_muladd_16s_16s_32s_3...
+Compiling module work.mlp_top_mac_muladd_16s_15s_32s_3...
+Compiling module work.mlp_top_mac_muladd_16s_15s_32s_3...
+Compiling module work.mlp_top_mac_muladd_16s_16s_32ns_...
+Compiling module work.mlp_top_mac_muladd_16s_16s_32ns_...
+Compiling module work.mlp_top_mlp_core_Pipeline_L2_ALL
+Compiling module work.mlp_top_mlp_core
+Compiling module work.mlp_top_mlp_top_Pipeline_ARGMAX
+Compiling module work.mlp_top_CTRL_s_axi_ram(MEM_TYPE=...
+Compiling module work.mlp_top_CTRL_s_axi
+Compiling module work.mlp_top
+Compiling module work.axi_lite_tb
+Built simulation snapshot boardcheck
+
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Tue Dec  1 08:46:19 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/boardcheck/xsim_script.tcl
+# xsim {boardcheck} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+CORE_CYCLES 496
+Image 0: got 7, expected 7
+CORE_CYCLES 496
+Image 1: got 2, expected 2
+CORE_CYCLES 496
+Image 2: got 1, expected 1
+CORE_CYCLES 496
+Image 3: got 0, expected 0
+CORE_CYCLES 496
+Image 4: got 4, expected 4
+CORE_CYCLES 496
+Image 5: got 1, expected 1
+CORE_CYCLES 496
+Image 6: got 4, expected 4
+CORE_CYCLES 496
+Image 7: got 9, expected 9
+CORE_CYCLES 496
+Image 8: got 6, expected 6
+CORE_CYCLES 496
+Image 9: got 9, expected 9
+CORE_CYCLES 496
+Image 10: got 0, expected 0
+CORE_CYCLES 496
+Image 11: got 6, expected 6
+CORE_CYCLES 496
+Image 12: got 9, expected 9
+CORE_CYCLES 496
+Image 13: got 0, expected 0
+CORE_CYCLES 496
+Image 14: got 1, expected 1
+CORE_CYCLES 496
+Image 15: got 5, expected 5
+CORE_CYCLES 496
+Image 16: got 9, expected 9
+CORE_CYCLES 496
+Image 17: got 7, expected 7
+CORE_CYCLES 496
+Image 18: got 3, expected 3
+CORE_CYCLES 496
+Image 19: got 4, expected 4
+AXI-Lite RTL PASS: 20/20 reference digits
+$finish called at time : 115705 ns : File "C:/Users/pries/q4lane/axi_tb.sv" Line 67
+exit
+INFO: [Common 17-206] Exiting xsim at Tue Dec  1 08:46:22 2026...

@@ -1,0 +1,370 @@
+
+
+================================================================
+== Synthesis Summary Report of 'mlp_top'
+================================================================
++ General Information: 
+    * Date:           Tue Dec  1 08:45:54 2026
+    * Version:        2025.1 (Build 6135595 on May 21 2025)
+    * Project:        design
+    * Solution:       hls (Vivado IP Flow Target)
+    * Product family: zynq
+    * Target device:  xc7z010-clg400-1
+    
+
++ Performance & Resource Estimates: 
+    
+    PS: '+' for module; 'o' for loop; '*' for dataflow
+    +------------------------------+------+------+---------+-----------+----------+---------+------+----------+----------+---------+------------+------------+-----+
+    |            Modules           | Issue|      |       Latency       | Iteration|         | Trip |          |          |         |            |            |     |
+    |            & Loops           | Type | Slack| (cycles)|    (ns)   |  Latency | Interval| Count| Pipelined|   BRAM   |   DSP   |     FF     |     LUT    | URAM|
+    +------------------------------+------+------+---------+-----------+----------+---------+------+----------+----------+---------+------------+------------+-----+
+    |+ mlp_top                     |     -|  0.29|      504|  5.040e+03|         -|      505|     -|        no|  28 (23%)|  9 (11%)|  6169 (17%)|  8678 (49%)|    -|
+    | + mlp_top_Pipeline_UNPACK    |     -|  1.21|       27|    270.000|         -|       26|     -|    rewind|         -|        -|    813 (2%)|   1161 (6%)|    -|
+    |  o UNPACK                    |     -|  7.30|       25|    250.000|         2|        1|    25|       yes|         -|        -|           -|           -|    -|
+    | + mlp_core                   |     -|  0.58|      459|  4.590e+03|         -|      459|     -|        no|  28 (23%)|  9 (11%)|  5054 (14%)|  7130 (40%)|    -|
+    |  + mlp_core_Pipeline_L1_ALL  |     -|  0.58|      389|  3.890e+03|         -|      351|     -|    rewind|  28 (23%)|   2 (2%)|  3795 (10%)|  5946 (33%)|    -|
+    |   o L1_ALL                   |     -|  7.30|      387|  3.870e+03|        39|        1|   350|       yes|         -|        -|           -|           -|    -|
+    |  + mlp_core_Pipeline_L2_ALL  |     -|  0.64|       67|    670.000|         -|       51|     -|    rewind|         -|   7 (8%)|   1173 (3%)|    964 (5%)|    -|
+    |   o L2_ALL                   |     -|  7.30|       65|    650.000|        17|        1|    50|       yes|         -|        -|           -|           -|    -|
+    | + mlp_top_Pipeline_ARGMAX    |     -|  0.29|       12|    120.000|         -|       10|     -|    rewind|         -|        -|    42 (~0%)|   109 (~0%)|    -|
+    |  o ARGMAX                    |     -|  7.30|       10|    100.000|         3|        1|     9|       yes|         -|        -|           -|           -|    -|
+    +------------------------------+------+------+---------+-----------+----------+---------+------+----------+----------+---------+------------+------------+-----+
+
+
+================================================================
+== HW Interfaces
+================================================================
+* S_AXILITE Interfaces
++------------+------------+---------------+--------+----------+
+| Interface  | Data Width | Address Width | Offset | Register |
++------------+------------+---------------+--------+----------+
+| s_axi_CTRL | 32         | 8             | 128    | 0        |
++------------+------------+---------------+--------+----------+
+
+* S_AXILITE Registers
++------------+-------------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| Interface  | Register    | Offset | Width | Access | Description                      | Bit Fields                                                           |
++------------+-------------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| s_axi_CTRL | CTRL        | 0x00   | 32    | RW     | Control signals                  | 0=AP_START 1=AP_DONE 2=AP_IDLE 3=AP_READY 7=AUTO_RESTART 9=INTERRUPT |
+| s_axi_CTRL | GIER        | 0x04   | 32    | RW     | Global Interrupt Enable Register | 0=Enable                                                             |
+| s_axi_CTRL | IP_IER      | 0x08   | 32    | RW     | IP Interrupt Enable Register     | 0=CHAN0_INT_EN 1=CHAN1_INT_EN                                        |
+| s_axi_CTRL | IP_ISR      | 0x0c   | 32    | RW     | IP Interrupt Status Register     | 0=CHAN0_INT_ST 1=CHAN1_INT_ST                                        |
+| s_axi_CTRL | pred_r      | 0x10   | 32    | R      | Data signal of pred_r            |                                                                      |
+| s_axi_CTRL | pred_r_ctrl | 0x14   | 32    | R      | Control signal of pred_r         | 0=pred_r_ap_vld                                                      |
++------------+-------------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+
+* TOP LEVEL CONTROL
++-----------+------------+-----------+
+| Interface | Type       | Ports     |
++-----------+------------+-----------+
+| ap_clk    | clock      | ap_clk    |
+| ap_rst_n  | reset      | ap_rst_n  |
+| interrupt | interrupt  | interrupt |
+| ap_ctrl   | ap_ctrl_hs |           |
++-----------+------------+-----------+
+
+
+================================================================
+== SW I/O Information
+================================================================
+* Top Function Arguments
++----------+-----------+--------------+
+| Argument | Direction | Datatype     |
++----------+-----------+--------------+
+| img      | in        | ap_uint<32>* |
+| pred     | out       | ap_uint<32>* |
++----------+-----------+--------------+
+
+* SW-to-HW Mapping
++----------+--------------+----------+---------------------------------------+
+| Argument | HW Interface | HW Type  | HW Info                               |
++----------+--------------+----------+---------------------------------------+
+| img      | s_axi_CTRL   | memory   | name=img offset=128 range=128         |
+| pred     | s_axi_CTRL   | register | name=pred_r offset=0x10 range=32      |
+| pred     | s_axi_CTRL   | register | name=pred_r_ctrl offset=0x14 range=32 |
++----------+--------------+----------+---------------------------------------+
+
+
+================================================================
+== Bind Op Report
+================================================================
++---------------------------------------------+-----+--------+----------------+---------+-----------+---------+
+| Name                                        | DSP | Pragma | Variable       | Op      | Impl      | Latency |
++---------------------------------------------+-----+--------+----------------+---------+-----------+---------+
+| + mlp_top                                   | 9   |        |                |         |           |         |
+|  + mlp_top_Pipeline_UNPACK                  | 0   |        |                |         |           |         |
+|    icmp_ln14_fu_91_p2                       |     |        | icmp_ln14      | seteq   | auto      | 0       |
+|    add_ln14_fu_97_p2                        |     |        | add_ln14       | add     | fabric    | 0       |
+|    partset_800ns_800ns_32ns_10ns_800_1_1_U1 |     |        | bits_1         | partset | auto      | 0       |
+|  + mlp_core                                 | 9   |        |                |         |           |         |
+|   + mlp_core_Pipeline_L1_ALL                | 2   |        |                |         |           |         |
+|     icmp_ln27_fu_1162_p2                    |     |        | icmp_ln27      | seteq   | auto      | 0       |
+|     s_4_fu_1168_p2                          |     |        | s_4            | add     | fabric    | 0       |
+|     icmp_ln30_fu_1185_p2                    |     |        | icmp_ln30      | seteq   | auto      | 0       |
+|     cur_fu_1308_p3                          |     |        | cur            | select  | auto_sel  | 0       |
+|     sub_ln38_fu_1220_p2                     |     |        | sub_ln38       | sub     | fabric    | 0       |
+|     add_ln38_55_fu_1238_p2                  |     |        | add_ln38_55    | add     | fabric    | 0       |
+|     select_ln38_fu_1336_p3                  |     |        | select_ln38    | select  | auto_sel  | 0       |
+|     select_ln38_1_fu_1360_p3                |     |        | select_ln38_1  | select  | auto_sel  | 0       |
+|     add_ln38_fu_1384_p2                     |     |        | add_ln38       | add     | fabric    | 0       |
+|     select_ln38_2_fu_1418_p3                |     |        | select_ln38_2  | select  | auto_sel  | 0       |
+|     add_ln38_1_fu_1442_p2                   |     |        | add_ln38_1     | add     | fabric    | 0       |
+|     select_ln38_3_fu_1463_p3                |     |        | select_ln38_3  | select  | auto_sel  | 0       |
+|     add_ln38_2_fu_1497_p2                   |     |        | add_ln38_2     | add     | fabric    | 0       |
+|     select_ln38_4_fu_1517_p3                |     |        | select_ln38_4  | select  | auto_sel  | 0       |
+|     add_ln38_3_fu_1546_p2                   |     |        | add_ln38_3     | add     | fabric    | 0       |
+|     select_ln38_5_fu_1567_p3                |     |        | select_ln38_5  | select  | auto_sel  | 0       |
+|     add_ln38_4_fu_1597_p2                   |     |        | add_ln38_4     | add     | fabric    | 0       |
+|     select_ln38_6_fu_1617_p3                |     |        | select_ln38_6  | select  | auto_sel  | 0       |
+|     add_ln38_5_fu_1646_p2                   |     |        | add_ln38_5     | add     | fabric    | 0       |
+|     select_ln38_7_fu_1667_p3                |     |        | select_ln38_7  | select  | auto_sel  | 0       |
+|     add_ln38_6_fu_1697_p2                   |     |        | add_ln38_6     | add     | fabric    | 0       |
+|     select_ln38_8_fu_1717_p3                |     |        | select_ln38_8  | select  | auto_sel  | 0       |
+|     add_ln38_7_fu_1746_p2                   |     |        | add_ln38_7     | add     | fabric    | 0       |
+|     select_ln38_9_fu_1767_p3                |     |        | select_ln38_9  | select  | auto_sel  | 0       |
+|     add_ln38_8_fu_1797_p2                   |     |        | add_ln38_8     | add     | fabric    | 0       |
+|     select_ln38_10_fu_1817_p3               |     |        | select_ln38_10 | select  | auto_sel  | 0       |
+|     add_ln38_9_fu_1846_p2                   |     |        | add_ln38_9     | add     | fabric    | 0       |
+|     select_ln38_11_fu_1867_p3               |     |        | select_ln38_11 | select  | auto_sel  | 0       |
+|     add_ln38_10_fu_1897_p2                  |     |        | add_ln38_10    | add     | fabric    | 0       |
+|     select_ln38_12_fu_1917_p3               |     |        | select_ln38_12 | select  | auto_sel  | 0       |
+|     add_ln38_11_fu_1946_p2                  |     |        | add_ln38_11    | add     | fabric    | 0       |
+|     select_ln38_13_fu_1967_p3               |     |        | select_ln38_13 | select  | auto_sel  | 0       |
+|     add_ln38_12_fu_1997_p2                  |     |        | add_ln38_12    | add     | fabric    | 0       |
+|     select_ln38_14_fu_2017_p3               |     |        | select_ln38_14 | select  | auto_sel  | 0       |
+|     add_ln38_13_fu_2046_p2                  |     |        | add_ln38_13    | add     | fabric    | 0       |
+|     select_ln38_15_fu_2067_p3               |     |        | select_ln38_15 | select  | auto_sel  | 0       |
+|     add_ln38_14_fu_2097_p2                  |     |        | add_ln38_14    | add     | fabric    | 0       |
+|     select_ln38_16_fu_2117_p3               |     |        | select_ln38_16 | select  | auto_sel  | 0       |
+|     add_ln38_15_fu_2146_p2                  |     |        | add_ln38_15    | add     | fabric    | 0       |
+|     select_ln38_17_fu_2167_p3               |     |        | select_ln38_17 | select  | auto_sel  | 0       |
+|     add_ln38_16_fu_2197_p2                  |     |        | add_ln38_16    | add     | fabric    | 0       |
+|     select_ln38_18_fu_2217_p3               |     |        | select_ln38_18 | select  | auto_sel  | 0       |
+|     add_ln38_17_fu_2246_p2                  |     |        | add_ln38_17    | add     | fabric    | 0       |
+|     select_ln38_19_fu_2267_p3               |     |        | select_ln38_19 | select  | auto_sel  | 0       |
+|     add_ln38_18_fu_2297_p2                  |     |        | add_ln38_18    | add     | fabric    | 0       |
+|     select_ln38_20_fu_2317_p3               |     |        | select_ln38_20 | select  | auto_sel  | 0       |
+|     add_ln38_19_fu_2346_p2                  |     |        | add_ln38_19    | add     | fabric    | 0       |
+|     select_ln38_21_fu_2367_p3               |     |        | select_ln38_21 | select  | auto_sel  | 0       |
+|     add_ln38_20_fu_2397_p2                  |     |        | add_ln38_20    | add     | fabric    | 0       |
+|     select_ln38_22_fu_2417_p3               |     |        | select_ln38_22 | select  | auto_sel  | 0       |
+|     add_ln38_21_fu_2446_p2                  |     |        | add_ln38_21    | add     | fabric    | 0       |
+|     select_ln38_23_fu_2467_p3               |     |        | select_ln38_23 | select  | auto_sel  | 0       |
+|     add_ln38_22_fu_2497_p2                  |     |        | add_ln38_22    | add     | fabric    | 0       |
+|     select_ln38_24_fu_2517_p3               |     |        | select_ln38_24 | select  | auto_sel  | 0       |
+|     add_ln38_23_fu_2546_p2                  |     |        | add_ln38_23    | add     | fabric    | 0       |
+|     select_ln38_25_fu_2566_p3               |     |        | select_ln38_25 | select  | auto_sel  | 0       |
+|     add_ln38_24_fu_2596_p2                  |     |        | add_ln38_24    | add     | fabric    | 0       |
+|     select_ln38_26_fu_2620_p3               |     |        | select_ln38_26 | select  | auto_sel  | 0       |
+|     add_ln38_25_fu_2649_p2                  |     |        | add_ln38_25    | add     | fabric    | 0       |
+|     select_ln38_27_fu_2669_p3               |     |        | select_ln38_27 | select  | auto_sel  | 0       |
+|     add_ln38_26_fu_2699_p2                  |     |        | add_ln38_26    | add     | fabric    | 0       |
+|     add_ln38_56_fu_1259_p2                  |     |        | add_ln38_56    | add     | fabric    | 0       |
+|     select_ln38_28_fu_2719_p3               |     |        | select_ln38_28 | select  | auto_sel  | 0       |
+|     add_ln38_27_fu_2748_p2                  |     |        | add_ln38_27    | add     | fabric    | 0       |
+|     select_ln38_29_fu_2769_p3               |     |        | select_ln38_29 | select  | auto_sel  | 0       |
+|     add_ln38_28_fu_2799_p2                  |     |        | add_ln38_28    | add     | fabric    | 0       |
+|     select_ln38_30_fu_2819_p3               |     |        | select_ln38_30 | select  | auto_sel  | 0       |
+|     add_ln38_29_fu_2848_p2                  |     |        | add_ln38_29    | add     | fabric    | 0       |
+|     select_ln38_31_fu_2869_p3               |     |        | select_ln38_31 | select  | auto_sel  | 0       |
+|     add_ln38_30_fu_2899_p2                  |     |        | add_ln38_30    | add     | fabric    | 0       |
+|     select_ln38_32_fu_2919_p3               |     |        | select_ln38_32 | select  | auto_sel  | 0       |
+|     add_ln38_31_fu_2948_p2                  |     |        | add_ln38_31    | add     | fabric    | 0       |
+|     select_ln38_33_fu_2969_p3               |     |        | select_ln38_33 | select  | auto_sel  | 0       |
+|     add_ln38_32_fu_2999_p2                  |     |        | add_ln38_32    | add     | fabric    | 0       |
+|     select_ln38_34_fu_3019_p3               |     |        | select_ln38_34 | select  | auto_sel  | 0       |
+|     add_ln38_33_fu_3048_p2                  |     |        | add_ln38_33    | add     | fabric    | 0       |
+|     select_ln38_35_fu_3069_p3               |     |        | select_ln38_35 | select  | auto_sel  | 0       |
+|     add_ln38_34_fu_3099_p2                  |     |        | add_ln38_34    | add     | fabric    | 0       |
+|     select_ln38_36_fu_3119_p3               |     |        | select_ln38_36 | select  | auto_sel  | 0       |
+|     add_ln38_35_fu_3148_p2                  |     |        | add_ln38_35    | add     | fabric    | 0       |
+|     select_ln38_37_fu_3169_p3               |     |        | select_ln38_37 | select  | auto_sel  | 0       |
+|     add_ln38_36_fu_3199_p2                  |     |        | add_ln38_36    | add     | fabric    | 0       |
+|     select_ln38_38_fu_3219_p3               |     |        | select_ln38_38 | select  | auto_sel  | 0       |
+|     add_ln38_37_fu_3248_p2                  |     |        | add_ln38_37    | add     | fabric    | 0       |
+|     select_ln38_39_fu_3269_p3               |     |        | select_ln38_39 | select  | auto_sel  | 0       |
+|     add_ln38_38_fu_3299_p2                  |     |        | add_ln38_38    | add     | fabric    | 0       |
+|     select_ln38_40_fu_3319_p3               |     |        | select_ln38_40 | select  | auto_sel  | 0       |
+|     add_ln38_39_fu_3348_p2                  |     |        | add_ln38_39    | add     | fabric    | 0       |
+|     select_ln38_41_fu_3369_p3               |     |        | select_ln38_41 | select  | auto_sel  | 0       |
+|     add_ln38_40_fu_3399_p2                  |     |        | add_ln38_40    | add     | fabric    | 0       |
+|     select_ln38_42_fu_3419_p3               |     |        | select_ln38_42 | select  | auto_sel  | 0       |
+|     add_ln38_41_fu_3448_p2                  |     |        | add_ln38_41    | add     | fabric    | 0       |
+|     select_ln38_43_fu_3469_p3               |     |        | select_ln38_43 | select  | auto_sel  | 0       |
+|     add_ln38_42_fu_3499_p2                  |     |        | add_ln38_42    | add     | fabric    | 0       |
+|     select_ln38_44_fu_3519_p3               |     |        | select_ln38_44 | select  | auto_sel  | 0       |
+|     add_ln38_43_fu_3548_p2                  |     |        | add_ln38_43    | add     | fabric    | 0       |
+|     select_ln38_45_fu_3569_p3               |     |        | select_ln38_45 | select  | auto_sel  | 0       |
+|     add_ln38_44_fu_3599_p2                  |     |        | add_ln38_44    | add     | fabric    | 0       |
+|     select_ln38_46_fu_3619_p3               |     |        | select_ln38_46 | select  | auto_sel  | 0       |
+|     add_ln38_45_fu_3648_p2                  |     |        | add_ln38_45    | add     | fabric    | 0       |
+|     select_ln38_47_fu_3669_p3               |     |        | select_ln38_47 | select  | auto_sel  | 0       |
+|     add_ln38_46_fu_3699_p2                  |     |        | add_ln38_46    | add     | fabric    | 0       |
+|     select_ln38_48_fu_3719_p3               |     |        | select_ln38_48 | select  | auto_sel  | 0       |
+|     add_ln38_47_fu_3748_p2                  |     |        | add_ln38_47    | add     | fabric    | 0       |
+|     select_ln38_49_fu_3769_p3               |     |        | select_ln38_49 | select  | auto_sel  | 0       |
+|     add_ln38_48_fu_3799_p2                  |     |        | add_ln38_48    | add     | fabric    | 0       |
+|     select_ln38_50_fu_3819_p3               |     |        | select_ln38_50 | select  | auto_sel  | 0       |
+|     add_ln38_49_fu_3848_p2                  |     |        | add_ln38_49    | add     | fabric    | 0       |
+|     select_ln38_51_fu_3869_p3               |     |        | select_ln38_51 | select  | auto_sel  | 0       |
+|     add_ln38_50_fu_3899_p2                  |     |        | add_ln38_50    | add     | fabric    | 0       |
+|     select_ln38_52_fu_3919_p3               |     |        | select_ln38_52 | select  | auto_sel  | 0       |
+|     add_ln38_51_fu_3948_p2                  |     |        | add_ln38_51    | add     | fabric    | 0       |
+|     select_ln38_53_fu_3968_p3               |     |        | select_ln38_53 | select  | auto_sel  | 0       |
+|     add_ln38_52_fu_3998_p2                  |     |        | add_ln38_52    | add     | fabric    | 0       |
+|     select_ln38_54_fu_4018_p3               |     |        | select_ln38_54 | select  | auto_sel  | 0       |
+|     add_ln38_53_fu_4047_p2                  |     |        | add_ln38_53    | add     | fabric    | 0       |
+|     select_ln38_55_fu_4067_p3               |     |        | select_ln38_55 | select  | auto_sel  | 0       |
+|     add_ln38_54_fu_4097_p2                  |     |        | add_ln38_54    | add     | fabric    | 0       |
+|     base_1_fu_4126_p3                       |     |        | base_1         | select  | auto_sel  | 0       |
+|     acc1_1_fu_4133_p2                       |     |        | acc1_1         | add     | fabric    | 0       |
+|     icmp_ln44_fu_1265_p2                    |     |        | icmp_ln44      | seteq   | auto      | 0       |
+|     g_2_fu_1271_p2                          |     |        | g_2            | add     | fabric    | 0       |
+|     icmp_ln46_fu_4139_p2                    |     |        | icmp_ln46      | setgt   | auto      | 0       |
+|     icmp_ln47_fu_4145_p2                    |     |        | icmp_ln47      | setlt   | auto      | 0       |
+|     select_ln49_fu_4161_p3                  |     |        | select_ln49    | select  | auto_sel  | 0       |
+|     or_ln49_fu_4169_p2                      |     |        | or_ln49        | or      | auto      | 0       |
+|     z_2_fu_4175_p3                          |     |        | z_2            | select  | auto_sel  | 0       |
+|     sub_ln14_fu_4196_p2                     |     |        | sub_ln14       | sub     | fabric    | 0       |
+|     z_abs_fu_4201_p3                        |     |        | z_abs          | select  | auto_sel  | 0       |
+|     mac_muladd_16s_9s_23ns_25_4_1_U5        | 1   |        | mul_ln21       | mul     | dsp_slice | 3       |
+|     mac_muladd_16s_9s_23ns_25_4_1_U5        | 1   |        | add_ln21       | add     | dsp_slice | 3       |
+|     mac_muladd_16s_13s_24ns_28_4_1_U6       | 1   |        | mul_ln22       | mul     | dsp_slice | 3       |
+|     mac_muladd_16s_13s_24ns_28_4_1_U6       | 1   |        | add_ln22       | add     | dsp_slice | 3       |
+|     y_tmp_5_fu_4249_p2                      |     |        | y_tmp_5        | sub     | fabric    | 0       |
+|     y_tmp_6_fu_4255_p3                      |     |        | y_tmp_6        | select  | auto_sel  | 0       |
+|     icmp_ln29_fu_4211_p2                    |     |        | icmp_ln29      | setgt   | auto      | 0       |
+|     icmp_ln31_fu_4216_p2                    |     |        | icmp_ln31      | setlt   | auto      | 0       |
+|     select_ln29_fu_4262_p3                  |     |        | select_ln29    | select  | auto_sel  | 0       |
+|     or_ln29_fu_4269_p2                      |     |        | or_ln29        | or      | auto      | 0       |
+|     y_tmp_8_fu_4273_p3                      |     |        | y_tmp_8        | select  | auto_sel  | 0       |
+|     icmp_ln51_fu_4295_p2                    |     |        | icmp_ln51      | seteq   | auto      | 0       |
+|     ar_1_fu_4335_p2                         |     |        | ar_1           | add     | fabric    | 0       |
+|     ac_4_fu_4301_p2                         |     |        | ac_4           | add     | fabric    | 0       |
+|     ac_5_fu_4307_p3                         |     |        | ac_5           | select  | auto_sel  | 0       |
+|     ar_2_fu_4341_p3                         |     |        | ar_2           | select  | auto_sel  | 0       |
+|     n_1_fu_1285_p2                          |     |        | n_1            | add     | fabric    | 0       |
+|   + mlp_core_Pipeline_L2_ALL                | 7   |        |                |         |           |         |
+|     icmp_ln63_fu_295_p2                     |     |        | icmp_ln63      | seteq   | auto      | 0       |
+|     s_2_fu_301_p2                           |     |        | s_2            | add     | fabric    | 0       |
+|     mac_muladd_16s_15s_32s_32_4_1_U47       | 1   |        | mul_ln68       | mul     | dsp_slice | 3       |
+|     mac_muladd_16s_15s_32s_32_4_1_U47       | 1   |        | sext_ln68_10   | sext    | dsp_slice | 3       |
+|     mul_16s_16s_32_1_1_U45                  | 1   |        | mul_ln68_1     | mul     | auto      | 0       |
+|     mul_16s_16s_32_1_1_U44                  | 1   |        | mul_ln68_2     | mul     | auto      | 0       |
+|     mac_muladd_16s_16s_32ns_32_4_1_U48      | 1   |        | mul_ln68_3     | mul     | dsp_slice | 3       |
+|     mac_muladd_16s_16s_32s_32_4_1_U46       | 1   |        | mul_ln68_4     | mul     | dsp_slice | 3       |
+|     icmp_ln71_fu_365_p2                     |     |        | icmp_ln71      | seteq   | auto      | 0       |
+|     base_1_fu_468_p3                        |     |        | base_1         | select  | auto_sel  | 0       |
+|     mac_muladd_16s_16s_32s_32_4_1_U46       | 1   |        | add_ln72       | add     | dsp_slice | 3       |
+|     mac_muladd_16s_16s_32ns_32_4_1_U48      | 1   |        | add_ln72_1     | add     | dsp_slice | 3       |
+|     mac_muladd_16s_15s_32s_32_4_1_U47       | 1   |        | add_ln72_2     | add     | dsp_slice | 3       |
+|     icmp_ln74_fu_371_p2                     |     |        | icmp_ln74      | seteq   | auto      | 0       |
+|     h_2_fu_377_p2                           |     |        | h_2            | add     | fabric    | 0       |
+|     icmp_ln76_fu_490_p2                     |     |        | icmp_ln76      | setgt   | auto      | 0       |
+|     icmp_ln77_fu_495_p2                     |     |        | icmp_ln77      | setlt   | auto      | 0       |
+|     select_ln79_fu_509_p3                   |     |        | select_ln79    | select  | auto_sel  | 0       |
+|     or_ln79_fu_517_p2                       |     |        | or_ln79        | or      | auto      | 0       |
+|     z_1_fu_523_p3                           |     |        | z_1            | select  | auto_sel  | 0       |
+|     sub_ln14_fu_539_p2                      |     |        | sub_ln14       | sub     | fabric    | 0       |
+|     z_abs_fu_544_p3                         |     |        | z_abs          | select  | auto_sel  | 0       |
+|     mac_muladd_16s_9s_23ns_25_4_1_U49       | 1   |        | mul_ln21       | mul     | dsp_slice | 3       |
+|     mac_muladd_16s_9s_23ns_25_4_1_U49       | 1   |        | add_ln21       | add     | dsp_slice | 3       |
+|     mac_muladd_16s_13s_24ns_28_4_1_U50      | 1   |        | mul_ln22       | mul     | dsp_slice | 3       |
+|     mac_muladd_16s_13s_24ns_28_4_1_U50      | 1   |        | add_ln22       | add     | dsp_slice | 3       |
+|     y_tmp_1_fu_589_p2                       |     |        | y_tmp_1        | sub     | fabric    | 0       |
+|     y_tmp_2_fu_595_p3                       |     |        | y_tmp_2        | select  | auto_sel  | 0       |
+|     icmp_ln29_fu_554_p2                     |     |        | icmp_ln29      | setgt   | auto      | 0       |
+|     icmp_ln31_fu_559_p2                     |     |        | icmp_ln31      | setlt   | auto      | 0       |
+|     select_ln29_fu_602_p3                   |     |        | select_ln29    | select  | auto_sel  | 0       |
+|     or_ln29_fu_609_p2                       |     |        | or_ln29        | or      | auto      | 0       |
+|     y_tmp_4_fu_613_p3                       |     |        | y_tmp_4        | select  | auto_sel  | 0       |
+|     o_1_fu_388_p2                           |     |        | o_1            | add     | fabric    | 0       |
+|  + mlp_top_Pipeline_ARGMAX                  | 0   |        |                |         |           |         |
+|    icmp_ln24_fu_85_p2                       |     |        | icmp_ln24      | seteq   | auto      | 0       |
+|    icmp_ln25_fu_115_p2                      |     |        | icmp_ln25      | setgt   | auto      | 0       |
+|    best_1_fu_120_p3                         |     |        | best_1         | select  | auto_sel  | 0       |
+|    k_3_fu_96_p2                             |     |        | k_3            | add     | fabric    | 0       |
++---------------------------------------------+-----+--------+----------------+---------+-----------+---------+
+
+
+================================================================
+== Storage Report
+================================================================
++------------------------------+--------------+-----------+------+------+--------+-------------+------+---------+------------------+
+| Name                         | Usage        | Type      | BRAM | URAM | Pragma | Variable    | Impl | Latency | Bitwidth, Depth, |
+|                              |              |           |      |      |        |             |      |         | Banks            |
++------------------------------+--------------+-----------+------+------+--------+-------------+------+---------+------------------+
+| + mlp_top                    |              |           | 28   | 0    |        |             |      |         |                  |
+|   CTRL_s_axi_U               | interface    | s_axilite |      |      |        |             |      |         |                  |
+|   y_U                        | ram_2p array |           |      |      |        | y           | auto | 1       | 16, 10, 1        |
+|  + mlp_core                  |              |           | 28   | 0    |        |             |      |         |                  |
+|    a1_U                      | ram_1p array |           |      |      |        | a1          | auto | 1       | 16, 5, 1         |
+|    a1_1_U                    | ram_1p array |           |      |      |        | a1_1        | auto | 1       | 16, 5, 1         |
+|    a1_2_U                    | ram_1p array |           |      |      |        | a1_2        | auto | 1       | 16, 5, 1         |
+|    a1_3_U                    | ram_1p array |           |      |      |        | a1_3        | auto | 1       | 16, 5, 1         |
+|    a1_4_U                    | ram_1p array |           |      |      |        | a1_4        | auto | 1       | 16, 5, 1         |
+|   + mlp_core_Pipeline_L1_ALL |              |           | 28   | 0    |        |             |      |         |                  |
+|     p_ZL3W1r_0_U             | rom_2p       |           | 1    |      | pragma | p_ZL3W1r_0  | bram | 1       | 12, 700, 1       |
+|     p_ZL3W1r_1_U             | rom_2p       |           | 1    |      | pragma | p_ZL3W1r_1  | bram | 1       | 13, 700, 1       |
+|     p_ZL3W1r_2_U             | rom_2p       |           | 1    |      | pragma | p_ZL3W1r_2  | bram | 1       | 13, 700, 1       |
+|     p_ZL3W1r_3_U             | rom_2p       |           | 1    |      | pragma | p_ZL3W1r_3  | bram | 1       | 14, 700, 1       |
+|     p_ZL3W1r_4_U             | rom_2p       |           | 1    |      | pragma | p_ZL3W1r_4  | bram | 1       | 15, 700, 1       |
+|     p_ZL3W1r_5_U             | rom_2p       |           | 1    |      | pragma | p_ZL3W1r_5  | bram | 1       | 16, 700, 1       |
+|     p_ZL3W1r_6_U             | rom_2p       |           | 1    |      | pragma | p_ZL3W1r_6  | bram | 1       | 16, 700, 1       |
+|     p_ZL3W1r_7_U             | rom_2p       |           | 1    |      | pragma | p_ZL3W1r_7  | bram | 1       | 16, 700, 1       |
+|     p_ZL3W1r_8_U             | rom_2p       |           | 1    |      | pragma | p_ZL3W1r_8  | bram | 1       | 16, 700, 1       |
+|     p_ZL3W1r_9_U             | rom_2p       |           | 1    |      | pragma | p_ZL3W1r_9  | bram | 1       | 16, 700, 1       |
+|     p_ZL3W1r_10_U            | rom_2p       |           | 1    |      | pragma | p_ZL3W1r_10 | bram | 1       | 16, 700, 1       |
+|     p_ZL3W1r_11_U            | rom_2p       |           | 1    |      | pragma | p_ZL3W1r_11 | bram | 1       | 16, 700, 1       |
+|     p_ZL3W1r_12_U            | rom_2p       |           | 1    |      | pragma | p_ZL3W1r_12 | bram | 1       | 16, 700, 1       |
+|     p_ZL3W1r_13_U            | rom_2p       |           | 1    |      | pragma | p_ZL3W1r_13 | bram | 1       | 15, 700, 1       |
+|     p_ZL3W1r_14_U            | rom_2p       |           | 1    |      | pragma | p_ZL3W1r_14 | bram | 1       | 15, 700, 1       |
+|     p_ZL3W1r_15_U            | rom_2p       |           | 1    |      | pragma | p_ZL3W1r_15 | bram | 1       | 15, 700, 1       |
+|     p_ZL3W1r_16_U            | rom_2p       |           | 1    |      | pragma | p_ZL3W1r_16 | bram | 1       | 15, 700, 1       |
+|     p_ZL3W1r_17_U            | rom_2p       |           | 1    |      | pragma | p_ZL3W1r_17 | bram | 1       | 15, 700, 1       |
+|     p_ZL3W1r_18_U            | rom_2p       |           | 1    |      | pragma | p_ZL3W1r_18 | bram | 1       | 15, 700, 1       |
+|     p_ZL3W1r_19_U            | rom_2p       |           | 1    |      | pragma | p_ZL3W1r_19 | bram | 1       | 15, 700, 1       |
+|     p_ZL3W1r_20_U            | rom_2p       |           | 1    |      | pragma | p_ZL3W1r_20 | bram | 1       | 15, 700, 1       |
+|     p_ZL3W1r_21_U            | rom_2p       |           | 1    |      | pragma | p_ZL3W1r_21 | bram | 1       | 15, 700, 1       |
+|     p_ZL3W1r_22_U            | rom_2p       |           | 1    |      | pragma | p_ZL3W1r_22 | bram | 1       | 15, 700, 1       |
+|     p_ZL3W1r_23_U            | rom_2p       |           | 1    |      | pragma | p_ZL3W1r_23 | bram | 1       | 15, 700, 1       |
+|     p_ZL3W1r_24_U            | rom_2p       |           | 1    |      | pragma | p_ZL3W1r_24 | bram | 1       | 16, 700, 1       |
+|     p_ZL3W1r_25_U            | rom_2p       |           | 1    |      | pragma | p_ZL3W1r_25 | bram | 1       | 15, 700, 1       |
+|     p_ZL3W1r_26_U            | rom_2p       |           | 1    |      | pragma | p_ZL3W1r_26 | bram | 1       | 14, 700, 1       |
+|     p_ZL3W1r_27_U            | rom_2p       |           | 1    |      | pragma | p_ZL3W1r_27 | bram | 1       | 12, 700, 1       |
+|     b1_U                     | rom_1p       |           |      |      |        | b1          | auto | 1       | 15, 25, 1        |
+|   + mlp_core_Pipeline_L2_ALL |              |           | 0    | 0    |        |             |      |         |                  |
+|     p_ZL3W2r_0_U             | rom_1p       |           |      |      |        | p_ZL3W2r_0  | auto | 1       | 15, 50, 1        |
+|     p_ZL3W2r_1_U             | rom_1p       |           |      |      |        | p_ZL3W2r_1  | auto | 1       | 16, 50, 1        |
+|     p_ZL3W2r_2_U             | rom_1p       |           |      |      |        | p_ZL3W2r_2  | auto | 1       | 16, 50, 1        |
+|     p_ZL3W2r_3_U             | rom_1p       |           |      |      |        | p_ZL3W2r_3  | auto | 1       | 16, 50, 1        |
+|     p_ZL3W2r_4_U             | rom_1p       |           |      |      |        | p_ZL3W2r_4  | auto | 1       | 16, 50, 1        |
+|     b2_U                     | rom_1p       |           |      |      |        | b2          | auto | 1       | 13, 10, 1        |
++------------------------------+--------------+-----------+------+------+--------+-------------+------+---------+------------------+
+
+
+================================================================
+== Pragma Report
+================================================================
+* Valid Pragma Syntax
++-----------------+------------------------------------+-------------------------------------------+
+| Type            | Options                            | Location                                  |
++-----------------+------------------------------------+-------------------------------------------+
+| ARRAY_PARTITION | dim=0 type=complete variable=coeff | src/activation.cpp:9 in activation, coeff |
+| PIPELINE        | ii=1                               | src/activation.cpp:10 in activation       |
+| ARRAY_PARTITION | variable=W1r complete dim=3        | src/core.cpp:13 in mlp_core, W1r          |
+| BIND_STORAGE    | variable=W1r type=rom_2p impl=bram | src/core.cpp:14 in mlp_core, W1r          |
+| ARRAY_PARTITION | variable=W2r complete dim=3        | src/core.cpp:15 in mlp_core, W2r          |
+| ARRAY_PARTITION | variable=a1 complete dim=2         | src/core.cpp:18 in mlp_core, a1           |
+| PIPELINE        | ii=1                               | src/core.cpp:28 in mlp_core               |
+| UNROLL          |                                    | src/core.cpp:36 in mlp_core               |
+| PIPELINE        | ii=1                               | src/core.cpp:64 in mlp_core               |
+| UNROLL          |                                    | src/core.cpp:67 in mlp_core               |
+| INTERFACE       | s_axilite port=img bundle=CTRL     | src/wrapper.cpp:8 in mlp_top, img         |
+| INTERFACE       | s_axilite port=pred bundle=CTRL    | src/wrapper.cpp:9 in mlp_top, pred        |
+| INTERFACE       | s_axilite port=return bundle=CTRL  | src/wrapper.cpp:10 in mlp_top, return     |
+| PIPELINE        | ii=1                               | src/wrapper.cpp:15 in mlp_top             |
++-----------------+------------------------------------+-------------------------------------------+
+
+
