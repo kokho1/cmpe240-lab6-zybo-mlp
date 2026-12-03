@@ -1,4 +1,5 @@
 #include "mlp.h"
+#include "weights.h"     // W1, b1, W2, b2
 
 // MLP1
 // 1 MAC for layer 1, 1 MAC for layer 2, one shared Activation

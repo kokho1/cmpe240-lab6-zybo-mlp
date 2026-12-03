@@ -17,7 +17,7 @@ typedef ap_fixed<16,3>  w2_t;      // W2, b2   [-2.28, 1.57]
 typedef ap_fixed<32,5>  acc2_t;    // z2       [-13.0, 8.3]
 typedef NL_out_arg_t    hid_t;     // a1 = sigmoid output
 typedef NL_out_arg_t    out_t;     // a2 = sigmoid output
-#include "weights.h"
+// Weights are included by each design file: mlp1.cpp and mlp2.cpp use weights.h, mlp3.cpp uses weights3.h
 
 void mlp_core(ap_uint<800> bits, out_t a2[N_OUT]);
 void mlp_top(ap_uint<32> img[25], ap_uint<32> *pred);

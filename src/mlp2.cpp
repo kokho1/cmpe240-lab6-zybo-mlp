@@ -1,4 +1,5 @@
 #include "mlp.h"
+#include "weights.h"     // W1, b1, W2, b2
 
 // MLP2 (Solution 2)
 // Layer 1: 16 lanes (16 multiplies per cycle), one neuron at a time

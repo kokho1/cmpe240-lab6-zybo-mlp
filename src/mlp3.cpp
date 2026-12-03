@@ -1,5 +1,5 @@
 #include "mlp.h"
-#include "weights3.h"   // W1r[25][28][28] and W2r[10][5][5]: weights regrouped as [neuron][group][lane]
+#include "weights3.h"   // W1r[25][28][28], W2r[10][5][5] (regrouped as [neuron][group][lane]) and biases b1, b2
 
 // Solution 3 - one pipelined loop per layer, 28 lanes in Layer 1, 5 lanes in Layer 2.
 //

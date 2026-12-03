@@ -3,6 +3,8 @@
 Each design point (sol1, sol2, sol3, and any new one) uses the same wrapper, ARM app and scripts.
 Only `src/mlpN.cpp` differs. Solution 3 also uses `src/weights3.h`.
 
+The same three solutions built step by step in the Vitis/Vivado GUIs (with board results) are in [`gui_flow/`](gui_flow/README.md).
+
 | Point | Core file | Layer 1 | Layer 2 | Loop style |
 |---|---|---|---|---|
 | sol1 | `src/mlp1.cpp` | 1 lane | 1 lane | one loop per neuron |
