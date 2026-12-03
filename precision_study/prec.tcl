@@ -1,4 +1,3 @@
-# xtclsh prec.tcl input|weight|acc|act <width> [hls|board]   |   xtclsh prec.tcl base [hls|board]
 
 lassign $argv fam w mode
 switch -- $fam {

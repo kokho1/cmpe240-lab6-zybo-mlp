@@ -1,4 +1,3 @@
-# vivado -mode batch -source flow/vivado.tcl -tclargs <name>
 
 set root [file normalize [file join [file dirname [info script]] ..]]
 set name [lindex $argv 0]

@@ -1,4 +1,3 @@
-# xsct flow/sw.tcl <name>
 
 set root [file normalize [file join [file dirname [info script]] ..]]
 set name [lindex $argv 0]

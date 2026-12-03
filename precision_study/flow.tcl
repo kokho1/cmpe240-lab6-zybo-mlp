@@ -1,4 +1,3 @@
-# xtclsh flow.tcl <name> "<flags>" [hls|board]   |   xtclsh flow.tcl board <name>   |   xtclsh flow.tcl app <name> [xsa]
 
 set root [file normalize [file dirname [info script]]]
 set bin  [expr {[info exists env(XILINX_VIVADO)] ? [file dirname [file normalize $env(XILINX_VIVADO)]] : "C:/Xilinx/2025.1"}]

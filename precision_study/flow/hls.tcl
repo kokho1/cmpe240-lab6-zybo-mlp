@@ -1,4 +1,3 @@
-# vitis-run --mode hls --tcl ../../flow/hls.tcl   (from runs/<name>, flags in PT_FLAGS; started by flow.tcl)
 
 set root  [file normalize [file join [file dirname [info script]] ..]]
 set flags $::env(PT_FLAGS)
@@ -15,6 +14,7 @@ set_part xc7z010clg400-1
 create_clock -period 10
 
 csim_design
+if {[info exists ::env(LAB6_CSIM_ONLY)] && $::env(LAB6_CSIM_ONLY)} { exit }
 csynth_design
 cosim_design -argv 20
 export_design -format ip_catalog

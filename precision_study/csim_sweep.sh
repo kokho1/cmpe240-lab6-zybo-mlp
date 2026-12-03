@@ -1,5 +1,4 @@
 #!/bin/bash
-# bash csim_sweep.sh
 
 
 cd "$(dirname "$0")"

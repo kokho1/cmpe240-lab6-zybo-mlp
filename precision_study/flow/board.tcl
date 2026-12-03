@@ -1,11 +1,15 @@
-# xsdb flow/board.tcl <name>
 
 set root [file normalize [file join [file dirname [info script]] ..]]
 set name [lindex $argv 0]
 set run  [file join $root runs $name]
 
-set bit  [lindex [glob $run/ws/plat/hw/*.bit] 0]
-set init $run/ws/plat/hw/ps7_init.tcl
+if {[file isfile $run/board.bit]} {
+    set bit $run/board.bit
+    set init $run/ps7_init.tcl
+} else {
+    set bit [lindex [glob $run/ws/plat/hw/*.bit] 0]
+    set init $run/ws/plat/hw/ps7_init.tcl
+}
 set elf  $run/app.elf
 
 connect

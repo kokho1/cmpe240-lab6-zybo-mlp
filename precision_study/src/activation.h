@@ -23,11 +23,7 @@ using namespace std;
 #define ZMAX 8
 
 
-//typedef float Poly_coeff_t;
-//typedef float NL_inp_arg_t;
-//typedef float NL_out_arg_t;
 
-// ---- Precision study: overridable with -D flags; defaults are the original widths.
 #ifndef COEF_W
 #define COEF_W 16
 #endif
@@ -48,8 +44,8 @@ using namespace std;
 #endif
 
 typedef ap_fixed<COEF_W,COEF_I>     Poly_coeff_t;
-typedef ap_fixed<ACT_IN_W,ACT_IN_I> NL_inp_arg_t;   // sigmoid input z (after clamp to [-8,7])
-typedef ap_fixed<ACT_W,ACT_I>       NL_out_arg_t;   // sigmoid output = hid_t/out_t; also |z| and the Horner temp
+typedef ap_fixed<ACT_IN_W,ACT_IN_I> NL_inp_arg_t;
+typedef ap_fixed<ACT_W,ACT_I>       NL_out_arg_t;
 
 
 void Activation(

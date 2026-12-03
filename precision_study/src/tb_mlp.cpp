@@ -3,8 +3,6 @@
 #include <iostream>
 #include <cstdlib>
 
-// Number of test images: 5000 by default (C simulation),
-// or the number given on the command line (co-simulation uses 20).
 int main(int argc, char **argv)
 {
     int n_test = 5000;
@@ -16,7 +14,6 @@ int main(int argc, char **argv)
     int correct = 0;
 
     for (int n = 0; n < n_test; n++) {
-        // binarize and pack: pixel p -> word p/32, bit p%32
         ap_uint<32> img[25];
         for (int w = 0; w < 25; w++) img[w] = 0;
 

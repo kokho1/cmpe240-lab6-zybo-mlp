@@ -17,9 +17,8 @@ void Activation(
 	if (activation_mode == TANH)
 		abs_z = 2*z_abs;
 
-	//y_tmp = coeff[activation_mode][0] + coeff[activation_mode][1]*abs_z + coeff[activation_mode][2]*abs_z*abs_z;
-	NL_out_arg_t t = coeff[activation_mode][1] + coeff[activation_mode][2]*abs_z;  // 16x16, result stored in 16 bits
-	y_tmp = coeff[activation_mode][0] + t*abs_z;                                   // 16x16 here also 1 DSP
+	NL_out_arg_t t = coeff[activation_mode][1] + coeff[activation_mode][2]*abs_z;
+	y_tmp = coeff[activation_mode][0] + t*abs_z;
 
     if ( z  < 0)
     	y_tmp = 1 - y_tmp;

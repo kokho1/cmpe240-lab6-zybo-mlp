@@ -1,5 +1,20 @@
 # CMPE 240 Lab 6 on the Zybo Z7-10
 
+## Run the complete lab
+
+Extract the ZIP in a short, fresh Windows directory. Open the AMD 2025.2 tools command prompt there with Vivado, Vitis, XSDB, PowerShell and Python 3 on PATH. For the Q3 benchmarks, set ARM_GCC to the full path of arm-none-eabi-gcc.exe if the launcher cannot find it under the AMD installation. The tools need Zynq-7000 support. The build scripts recreate workspaces and reports, so use a working copy of the extracted files.
+
+~~~bat
+xtclsh run_lab6.tcl plan
+xtclsh run_lab6.tcl all COM8
+~~~
+
+Use your board's COM number. Power the Zybo in JTAG mode and close PuTTY before the board stage so the script can open UART. The full run builds and programs each design serially and can take several hours. For separate sessions, use `xtclsh run_lab6.tcl build` without a board, then `xtclsh run_lab6.tcl board COM8` after connecting it.
+
+The build runs HLS C simulation, synthesis, RTL co-simulation, IP export, Vivado implementation and ARM ELF generation for Sol 1–4 and DDR. It also runs the Sol 4 AXI register test, simulates the DDR burst trace and compiles the paired DDR and completion benchmarks. The precision study runs all 28 settings through C simulation, nine through synthesis and RTL co-simulation, and five through Vivado and Vitis. Low accuracy is an expected measurement for some widths. The measured counts and pass/fail relative to the new baseline go in `logs/precision.csv`.
+
+The board stage waits for UART completion between designs. Find the main and precision captures in `logs/uart`, paired AXI-Lite/DDR captures in `q3_experiment`, and flush/polling/interrupt captures in `q3_experiment/completion_tests`. Inspect the captures for accuracy, golden mismatches and throughput; the flush-off run can produce stale predictions. A completion marker alone only establishes that the program finished.
+
 The [lab report](report.pdf) includes the board measurements, precision study and DDR comparison. [LaTeX source](Lab6.tex).
 
 Each design point (sol1 through sol4) uses the same wrapper, ARM app and scripts.
@@ -25,7 +40,7 @@ lab6_q2/
   sw/golden_pred.txt   C-sim predictions, identical for sol1, sol2, sol3
   sw/build_sw.py       Vitis: platform + app
   run_board.tcl        xsdb: program FPGA, init PS, download and run the app
-  build_point.bat      runs HLS -> Vivado -> Vitis for one design point
+  build_point.tcl      runs HLS -> Vivado -> Vitis for one design point
 ```
 
 ## Requirements
@@ -36,11 +51,11 @@ lab6_q2/
 
 ## Build and run one design point
 
-In an AMD tools command prompt, change to the folder containing `build_point.bat`:
+In an AMD tools command prompt, change to the folder containing `build_point.tcl`:
 
 ```
 cd /d "<path to your checkout>"
-build_point.bat sol1
+xtclsh build_point.tcl sol1
 ```
 
 Or step by step:
@@ -112,7 +127,7 @@ For the four type-width sweeps and the board-tested builds, follow [precision_st
 
 ## Q3 DDR and interrupt
 
-Use a separate checkout for rebuilding if you want to keep the archived bitstreams. From the checkout root, build the AXI-Lite control with `build_point.bat sol1`. For DDR run:
+Use a separate checkout for rebuilding if you want to keep the archived bitstreams. From the checkout root, build the AXI-Lite control with `xtclsh build_point.tcl sol1`. For DDR run:
 
 ```bat
 vitis-run --mode hls --tcl run_ddr.tcl
