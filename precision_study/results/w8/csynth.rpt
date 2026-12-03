@@ -1,0 +1,185 @@
+
+
+================================================================
+== Synthesis Summary Report of 'mlp_top'
+================================================================
++ General Information: 
+    * Date:           Wed Dec  2 06:35:51 2026
+    * Version:        2025.1 (Build 6135595 on May 21 2025)
+    * Project:        mlp_top
+    * Solution:       hls (Vivado IP Flow Target)
+    * Product family: zynq
+    * Target device:  xc7z010-clg400-1
+    
+
++ Performance & Resource Estimates: 
+    
+    PS: '+' for module; 'o' for loop; '*' for dataflow
+    +-----------------------------+------+------+---------+-----------+----------+---------+------+----------+----------+--------+-----------+------------+-----+
+    |           Modules           | Issue|      |       Latency       | Iteration|         | Trip |          |          |        |           |            |     |
+    |           & Loops           | Type | Slack| (cycles)|    (ns)   |  Latency | Interval| Count| Pipelined|   BRAM   |   DSP  |     FF    |     LUT    | URAM|
+    +-----------------------------+------+------+---------+-----------+----------+---------+------+----------+----------+--------+-----------+------------+-----+
+    |+ mlp_top                    |     -|  0.29|    28079|  2.808e+05|         -|    28080|     -|        no|  17 (14%)|  3 (3%)|  1723 (4%)|  2731 (15%)|    -|
+    | + mlp_top_Pipeline_UNPACK   |     -|  1.21|       27|    270.000|         -|       26|     -|    rewind|         -|       -|   813 (2%)|   1161 (6%)|    -|
+    |  o UNPACK                   |     -|  7.30|       25|    250.000|         2|        1|    25|       yes|         -|       -|          -|           -|    -|
+    | + mlp_top_Pipeline_ARGMAX   |     -|  0.29|       12|    120.000|         -|       10|     -|    rewind|         -|       -|   42 (~0%)|   109 (~0%)|    -|
+    |  o ARGMAX                   |     -|  7.30|       10|    100.000|         3|        1|     9|       yes|         -|       -|          -|           -|    -|
+    | o NEURON                    |     -|  7.30|    28035|  2.804e+05|       801|        -|    35|        no|         -|       -|          -|           -|    -|
+    |  + mlp_top_Pipeline_L2_MAC  |     -|  0.54|       29|    290.000|         -|       26|     -|    rewind|   1 (~0%)|  1 (1%)|   94 (~0%)|   133 (~0%)|    -|
+    |   o L2_MAC                  |     -|  7.30|       27|    270.000|         4|        1|    25|       yes|         -|       -|          -|           -|    -|
+    |  + mlp_top_Pipeline_L1_MAC  |     -|  0.51|      787|  7.870e+03|         -|      785|     -|    rewind|  16 (13%)|       -|   58 (~0%)|    427 (2%)|    -|
+    |   o L1_MAC                  |     -|  7.30|      785|  7.850e+03|         3|        1|   784|       yes|         -|       -|          -|           -|    -|
+    |  + Activation               |     -|  2.14|        6|     60.000|         -|        1|     -|       yes|         -|  2 (2%)|  291 (~0%)|    283 (1%)|    -|
+    +-----------------------------+------+------+---------+-----------+----------+---------+------+----------+----------+--------+-----------+------------+-----+
+
+
+================================================================
+== HW Interfaces
+================================================================
+* S_AXILITE Interfaces
++------------+------------+---------------+--------+----------+
+| Interface  | Data Width | Address Width | Offset | Register |
++------------+------------+---------------+--------+----------+
+| s_axi_CTRL | 32         | 8             | 128    | 0        |
++------------+------------+---------------+--------+----------+
+
+* S_AXILITE Registers
++------------+-------------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| Interface  | Register    | Offset | Width | Access | Description                      | Bit Fields                                                           |
++------------+-------------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| s_axi_CTRL | CTRL        | 0x00   | 32    | RW     | Control signals                  | 0=AP_START 1=AP_DONE 2=AP_IDLE 3=AP_READY 7=AUTO_RESTART 9=INTERRUPT |
+| s_axi_CTRL | GIER        | 0x04   | 32    | RW     | Global Interrupt Enable Register | 0=Enable                                                             |
+| s_axi_CTRL | IP_IER      | 0x08   | 32    | RW     | IP Interrupt Enable Register     | 0=CHAN0_INT_EN 1=CHAN1_INT_EN                                        |
+| s_axi_CTRL | IP_ISR      | 0x0c   | 32    | RW     | IP Interrupt Status Register     | 0=CHAN0_INT_ST 1=CHAN1_INT_ST                                        |
+| s_axi_CTRL | pred_r      | 0x10   | 32    | R      | Data signal of pred_r            |                                                                      |
+| s_axi_CTRL | pred_r_ctrl | 0x14   | 32    | R      | Control signal of pred_r         | 0=pred_r_ap_vld                                                      |
++------------+-------------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+
+* TOP LEVEL CONTROL
++-----------+------------+-----------+
+| Interface | Type       | Ports     |
++-----------+------------+-----------+
+| ap_clk    | clock      | ap_clk    |
+| ap_rst_n  | reset      | ap_rst_n  |
+| interrupt | interrupt  | interrupt |
+| ap_ctrl   | ap_ctrl_hs |           |
++-----------+------------+-----------+
+
+
+================================================================
+== SW I/O Information
+================================================================
+* Top Function Arguments
++----------+-----------+--------------+
+| Argument | Direction | Datatype     |
++----------+-----------+--------------+
+| img      | in        | ap_uint<32>* |
+| pred     | out       | ap_uint<32>* |
++----------+-----------+--------------+
+
+* SW-to-HW Mapping
++----------+--------------+----------+---------------------------------------+
+| Argument | HW Interface | HW Type  | HW Info                               |
++----------+--------------+----------+---------------------------------------+
+| img      | s_axi_CTRL   | memory   | name=img offset=128 range=128         |
+| pred     | s_axi_CTRL   | register | name=pred_r offset=0x10 range=32      |
+| pred     | s_axi_CTRL   | register | name=pred_r_ctrl offset=0x14 range=32 |
++----------+--------------+----------+---------------------------------------+
+
+
+================================================================
+== Bind Op Report
+================================================================
++---------------------------------------------+-----+--------+---------------+-----------+-----------+---------+
+| Name                                        | DSP | Pragma | Variable      | Op        | Impl      | Latency |
++---------------------------------------------+-----+--------+---------------+-----------+-----------+---------+
+| + mlp_top                                   | 3   |        |               |           |           |         |
+|   add_ln16_1_fu_265_p2                      |     |        | add_ln16_1    | add       | fabric    | 0       |
+|   icmp_ln16_fu_271_p2                       |     |        | icmp_ln16     | seteq     | auto      | 0       |
+|   add_ln16_fu_277_p2                        |     |        | add_ln16      | add       | fabric    | 0       |
+|   icmp_ln19_fu_292_p2                       |     |        | icmp_ln19     | setlt     | auto      | 0       |
+|   add_ln27_fu_298_p2                        |     |        | add_ln27      | add       | fabric    | 0       |
+|   mul_4ns_6ns_8_1_1_U26                     |     |        | mul_ln28      | mul       | auto      | 0       |
+|   icmp_ln35_fu_334_p2                       |     |        | icmp_ln35     | setgt     | auto      | 0       |
+|   icmp_ln36_fu_340_p2                       |     |        | icmp_ln36     | setlt     | auto      | 0       |
+|   select_ln39_1_fu_356_p3                   |     |        | select_ln39_1 | select    | auto_sel  | 0       |
+|   or_ln39_fu_364_p2                         |     |        | or_ln39       | or        | auto      | 0       |
+|   select_ln39_fu_370_p3                     |     |        | select_ln39   | select    | auto_sel  | 0       |
+|   add_ln42_fu_386_p2                        |     |        | add_ln42      | add       | fabric    | 0       |
+|  + mlp_top_Pipeline_UNPACK                  | 0   |        |               |           |           |         |
+|    icmp_ln14_fu_91_p2                       |     |        | icmp_ln14     | seteq     | auto      | 0       |
+|    add_ln14_fu_97_p2                        |     |        | add_ln14      | add       | fabric    | 0       |
+|    partset_800ns_800ns_32ns_10ns_800_1_1_U1 |     |        | bits_1        | partset   | auto      | 0       |
+|  + mlp_top_Pipeline_ARGMAX                  | 0   |        |               |           |           |         |
+|    icmp_ln24_fu_85_p2                       |     |        | icmp_ln24     | seteq     | auto      | 0       |
+|    icmp_ln25_fu_115_p2                      |     |        | icmp_ln25     | setgt     | auto      | 0       |
+|    best_1_fu_120_p3                         |     |        | best_1        | select    | auto_sel  | 0       |
+|    k_3_fu_96_p2                             |     |        | k_3           | add       | fabric    | 0       |
+|  + mlp_top_Pipeline_L2_MAC                  | 1   |        |               |           |           |         |
+|    icmp_ln29_fu_114_p2                      |     |        | icmp_ln29     | seteq     | auto      | 0       |
+|    add_ln29_fu_120_p2                       |     |        | add_ln29      | add       | fabric    | 0       |
+|    add_ln31_fu_135_p2                       |     |        | add_ln31      | add       | fabric    | 0       |
+|    mul_16s_8s_24_1_1_U5                     | 1   |        | mul_ln31      | mul       | auto      | 0       |
+|    acc_1_fu_173_p2                          |     |        | acc_1         | add       | fabric    | 0       |
+|  + mlp_top_Pipeline_L1_MAC                  | 0   |        |               |           |           |         |
+|    icmp_ln21_fu_117_p2                      |     |        | icmp_ln21     | seteq     | auto      | 0       |
+|    add_ln21_fu_123_p2                       |     |        | add_ln21      | add       | fabric    | 0       |
+|    add_ln24_fu_133_p2                       |     |        | add_ln24      | add       | fabric    | 0       |
+|    bitselect_1ns_800ns_10ns_1_1_1_U12       |     |        | tmp           | bitselect | auto      | 0       |
+|    select_ln24_fu_167_p3                    |     |        | select_ln24   | select    | auto_sel  | 0       |
+|    acc_2_fu_186_p2                          |     |        | acc_2         | add       | fabric    | 0       |
+|  + Activation                               | 2   |        |               |           |           |         |
+|    sub_ln14_fu_54_p2                        |     |        | sub_ln14      | sub       | fabric    | 0       |
+|    z_abs_fu_60_p3                           |     |        | z_abs         | select    | auto_sel  | 0       |
+|    mac_muladd_16s_9s_23ns_25_4_1_U19        | 1   |        | mul_ln21      | mul       | dsp_slice | 3       |
+|    mac_muladd_16s_9s_23ns_25_4_1_U19        | 1   |        | add_ln21      | add       | dsp_slice | 3       |
+|    mac_muladd_16s_13s_24ns_28_4_1_U20       | 1   |        | mul_ln22      | mul       | dsp_slice | 3       |
+|    mac_muladd_16s_13s_24ns_28_4_1_U20       | 1   |        | add_ln22      | add       | dsp_slice | 3       |
+|    y_tmp_1_fu_109_p2                        |     |        | y_tmp_1       | sub       | fabric    | 0       |
+|    y_tmp_2_fu_115_p3                        |     |        | y_tmp_2       | select    | auto_sel  | 0       |
+|    icmp_ln29_fu_72_p2                       |     |        | icmp_ln29     | setgt     | auto      | 0       |
+|    icmp_ln31_fu_78_p2                       |     |        | icmp_ln31     | setlt     | auto      | 0       |
+|    select_ln29_fu_122_p3                    |     |        | select_ln29   | select    | auto_sel  | 0       |
+|    or_ln29_fu_129_p2                        |     |        | or_ln29       | or        | auto      | 0       |
+|    ap_return                                |     |        | y_tmp_3       | select    | auto_sel  | 0       |
++---------------------------------------------+-----+--------+---------------+-----------+-----------+---------+
+
+
+================================================================
+== Storage Report
+================================================================
++----------------------------+--------------+-----------+------+------+--------+----------+------+---------+------------------+
+| Name                       | Usage        | Type      | BRAM | URAM | Pragma | Variable | Impl | Latency | Bitwidth, Depth, |
+|                            |              |           |      |      |        |          |      |         | Banks            |
++----------------------------+--------------+-----------+------+------+--------+----------+------+---------+------------------+
+| + mlp_top                  |              |           | 17   | 0    |        |          |      |         |                  |
+|   CTRL_s_axi_U             | interface    | s_axilite |      |      |        |          |      |         |                  |
+|   a1_U                     | ram_1p array |           |      |      |        | a1       | auto | 1       | 16, 25, 1        |
+|   y_U                      | ram_2p array |           |      |      |        | y        | auto | 1       | 16, 10, 1        |
+|   b1_U                     | rom_1p       |           |      |      |        | b1       | auto | 1       | 7, 25, 1         |
+|   b2_U                     | rom_1p       |           |      |      |        | b2       | auto | 1       | 5, 10, 1         |
+|  + mlp_top_Pipeline_L2_MAC |              |           | 1    | 0    |        |          |      |         |                  |
+|    W2_U                    | rom_1p       |           | 1    |      |        | W2       | auto | 1       | 8, 250, 1        |
+|  + mlp_top_Pipeline_L1_MAC |              |           | 16   | 0    |        |          |      |         |                  |
+|    W1_U                    | rom_1p       |           | 16   |      |        | W1       | auto | 1       | 8, 19600, 1      |
++----------------------------+--------------+-----------+------+------+--------+----------+------+---------+------------------+
+
+
+================================================================
+== Pragma Report
+================================================================
+* Valid Pragma Syntax
++-----------------+------------------------------------+----------------------------------------------+
+| Type            | Options                            | Location                                     |
++-----------------+------------------------------------+----------------------------------------------+
+| ARRAY_PARTITION | dim=0 type=complete variable=coeff | ../src/activation.cpp:9 in activation, coeff |
+| PIPELINE        | ii=1                               | ../src/activation.cpp:10 in activation       |
+| PIPELINE        | ii=1                               | ../src/mlp1.cpp:22 in mlp_core               |
+| PIPELINE        | ii=1                               | ../src/mlp1.cpp:30 in mlp_core               |
+| INTERFACE       | s_axilite port=img bundle=CTRL     | ../src/wrapper.cpp:8 in mlp_top, img         |
+| INTERFACE       | s_axilite port=pred bundle=CTRL    | ../src/wrapper.cpp:9 in mlp_top, pred        |
+| INTERFACE       | s_axilite port=return bundle=CTRL  | ../src/wrapper.cpp:10 in mlp_top, return     |
+| PIPELINE        | ii=1                               | ../src/wrapper.cpp:15 in mlp_top             |
++-----------------+------------------------------------+----------------------------------------------+
+
+

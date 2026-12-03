@@ -1,0 +1,29 @@
+point,family,type,flags,correct,accuracy,drop_vs_92.00,verdict
+baseline,base,"-","",4600,92.00,0.00,PASS
+input_8,input,"<8,2>","-DIN_W=8 -DIN_I=2",4600,92.00,0.00,PASS
+input_4,input,"<4,2>","-DIN_W=4 -DIN_I=2",4600,92.00,0.00,PASS
+input_3,input,"<3,2>","-DIN_W=3 -DIN_I=2",4600,92.00,0.00,PASS
+input_2,input,"<2,2>","-DIN_W=2 -DIN_I=2",4600,92.00,0.00,PASS
+input_16_1,input,"<16,1>","-DIN_W=16 -DIN_I=1",4,0.08,91.92,FAIL
+weight_12,weight,"<12,2>/<12,3>","-DW1_W=12 -DW2_W=12",4600,92.00,0.00,PASS
+weight_10,weight,"<10,2>/<10,3>","-DW1_W=10 -DW2_W=10",4596,91.92,0.08,PASS
+weight_9,weight,"<9,2>/<9,3>","-DW1_W=9 -DW2_W=9",4596,91.92,0.08,PASS
+weight_8,weight,"<8,2>/<8,3>","-DW1_W=8 -DW2_W=8",4599,91.98,0.02,PASS
+weight_7,weight,"<7,2>/<7,3>","-DW1_W=7 -DW2_W=7",4551,91.02,0.98,PASS
+weight_6,weight,"<6,2>/<6,3>","-DW1_W=6 -DW2_W=6",4325,86.50,5.50,FAIL
+weight_5,weight,"<5,2>/<5,3>","-DW1_W=5 -DW2_W=5",3150,63.00,29.00,FAIL
+acc_24,acc,"<24,7>","-DACC_W=24 -DACC_I=7",4600,92.00,0.00,PASS
+acc_20,acc,"<20,7>","-DACC_W=20 -DACC_I=7",4600,92.00,0.00,PASS
+acc_16,acc,"<16,7>","-DACC_W=16 -DACC_I=7",4599,91.98,0.02,PASS
+acc_14,acc,"<14,7>","-DACC_W=14 -DACC_I=7",4595,91.90,0.10,PASS
+acc_13,acc,"<13,7>","-DACC_W=13 -DACC_I=7",4599,91.98,0.02,PASS
+acc_12,acc,"<12,7>","-DACC_W=12 -DACC_I=7",4554,91.08,0.92,PASS
+acc_11,acc,"<11,7>","-DACC_W=11 -DACC_I=7",4348,86.96,5.04,FAIL
+acc_10,acc,"<10,7>","-DACC_W=10 -DACC_I=7",3295,65.90,26.10,FAIL
+act_14,act,"<14,4>","-DACT_W=14 -DACT_IN_W=14",4602,92.04,-0.04,PASS
+act_12,act,"<12,4>","-DACT_W=12 -DACT_IN_W=12",4596,91.92,0.08,PASS
+act_11,act,"<11,4>","-DACT_W=11 -DACT_IN_W=11",4595,91.90,0.10,PASS
+act_10,act,"<10,4>","-DACT_W=10 -DACT_IN_W=10",4587,91.74,0.26,PASS
+act_9,act,"<9,4>","-DACT_W=9 -DACT_IN_W=9",4573,91.46,0.54,PASS
+act_8,act,"<8,4>","-DACT_W=8 -DACT_IN_W=8",4514,90.28,1.72,FAIL
+act_7,act,"<7,4>","-DACT_W=7 -DACT_IN_W=7",4054,81.08,10.92,FAIL

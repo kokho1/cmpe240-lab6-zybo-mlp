@@ -1,0 +1,23 @@
+
+=== CMPE 240 Lab 6: MLP on Zybo Z7-10 ===
+Images: 5000, threshold: 128, BSP timer: 333333343 counts/s
+Global timer CTRL before init = 0x00000000
+Timer calibration: 18500214 CPU cycles / 9250073 ticks = 2.000 CPU cycles per ti                                                                                        ck
+Global timer rate used: 333.332 MHz (BSP assumes 333.333 MHz)
+XTime_GetTime overhead: 25 ticks (0.075 us)
+img 0: label 7 pred 7  compute 204.60 us  total 243.48 us
+img 1: label 2 pred 2  compute 204.56 us  total 244.43 us
+img 2: label 1 pred 1  compute 204.73 us  total 242.37 us
+img 3: label 0 pred 0  compute 204.61 us  total 245.75 us
+img 4: label 4 pred 4  compute 204.73 us  total 243.90 us
+
+--- Results over 5000 images ---
+Accuracy            : 4599 / 5000 = 91.98 %
+Match C simulation  : 5000 / 5000
+Avg pack (binarize) : 33.094 us
+Avg 25 AXI writes   : 6.077 us
+Avg compute (start->done): 204.704 us  (min 204.556, max 204.727)
+Avg read pred       : 0.233 us
+Avg total per image : 244.109 us
+Throughput (total)  : 4096.5 images/s
+=== done ===

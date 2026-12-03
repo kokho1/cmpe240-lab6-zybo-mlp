@@ -1,0 +1,8 @@
+input_t  <16,2>
+w1_t     <16,2>
+w2_t     <16,3>
+acc1_t   <32,7>
+NL_inp   <11,4>
+NL_out   <11,4>
+Accuracy: 4595/5000 = 91.90%
+RESULT,baseline,5000,4595,91.90
