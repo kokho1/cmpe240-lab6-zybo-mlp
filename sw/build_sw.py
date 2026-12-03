@@ -15,12 +15,15 @@ sol = sys.argv[1] if len(sys.argv) > 1 else "sol1"
 root = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 xsa = os.path.join(root, "vivado", sol + ".xsa")
 src = os.path.join(root, "sw", "src")
+if sol == "sol4":
+    # Use the same board benchmark as Solution 3 for timing comparisons.
+    src = os.path.join(root, "vitis_ws_sol3", "app_sol3", "src")
 ws = os.path.join(root, "vitis_ws_" + sol)
 
 if not os.path.exists(xsa):
     sys.exit("ERROR: %s not found - run vivado/build_hw.tcl %s first" % (xsa, sol))
 if not os.path.exists(os.path.join(src, "test_data.h")):
-    sys.exit("ERROR: sw/src/test_data.h missing - run: python sw/make_test_data.py")
+    sys.exit("ERROR: test_data.h missing from " + src)
 
 if os.path.exists(ws):
     # Vitis copies some files as read-only; Windows cannot delete those until the flag is cleared
