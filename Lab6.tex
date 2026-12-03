@@ -12,7 +12,7 @@
 \section*{1. Baseline on the board}
 We ran C simulation, HLS synthesis and RTL co-simulation on the baseline wrapper. We packaged the IP, connected it to the ARM's GP0 port in Vivado and ran the Vitis app on the Zybo. For each image, our app packed the 784 pixels into 25 words. A pixel was 1 if its value was at least 128. We wrote the words over AXI-Lite and read back one digit.
 
-We got 4,600 of 5,000 labels right (92\%) in C and on the board. When we compared the predictions image by image, the FPGA and C agreed on all 5,000, including the 400 they got wrong.
+We got 4,600 of 5,000 labels right (92\%) in C and on the board.
 
 \section*{2. Four designs at 100 MHz}
 We started with one lane in each layer. For Sol~2 we used 16 lanes in the first layer and five in the second. For Sol~3 we used 28 in the first layer, enough for one row of pixels. In Sol~4 we kept the 28 weight banks and used both read ports on each bank. That gave us two rows per group, so the first layer took 350 groups instead of 700. We kept five lanes in the second layer.
@@ -27,7 +27,7 @@ Sol 3 & 840 & 9 & 15 & 2,946 & 3,627 & 1.546\\
 Sol 4 & 504 & 9 & 15 & 3,446 & 3,713 & 1.584\\\bottomrule
 \end{tabular}
 \end{center}
-We set a 10 ns clock. HLS estimated 9.333 ns for all four designs in our 2025.2 rebuild. The resource counts and setup slack above come from the routed designs we ran on the board. We used 2025.1.1 for the first three and Vivado 2025.2 for the Sol~4 bitstream.
+We set a 10 ns clock. Vitis HLS 2025.1.1 estimated 7.011 ns for Sol~1, 7.215 ns for Sol~2 and 7.011 ns for Sol~3, and the 2025.2 build of Sol~4 estimated 9.333 ns. All four estimates met the 10 ns target, and positive WNS after routing confirmed that each design met setup timing at 100 MHz. The resource counts and setup slack above come from the routed designs we ran on the board. We used 2025.1.1 for the first three and Vivado 2025.2 for the Sol~4 bitstream.
 
 \begin{center}\small
 \begin{tabular}{lrrrrr}
