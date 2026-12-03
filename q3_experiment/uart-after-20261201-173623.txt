@@ -1,0 +1,7 @@
+
+MLP1 after timer_Hz=333331812.0 cpu_ticks_per_timer_tick=2.000 FCLK0_CTRL=00200500
+pack_us=10.410 flush_us=0.527 setup_us=0.463 start_to_done_us=205.104 read_us=0.256
+images=5000 correct=4600 golden_mismatches=0
+batch_ticks=360885728 elapsed_s=1.082662 total_us_per_image=216.532 images/s=4618.25
+images=5000 correct=4600 golden_mismatches=0
+DONE
