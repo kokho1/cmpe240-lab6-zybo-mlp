@@ -1,0 +1,13 @@
+{
+  "name": "mlp_precision",
+  "type": "HLS",
+  "configuration": {
+    "componentType": "HLS",
+    "configFiles": [
+      "hls_config.cfg"
+    ],
+    "work_dir": "mlp_top"
+  },
+  "useSysrootToolchain": false,
+  "template": "empty_hls_component"
+}

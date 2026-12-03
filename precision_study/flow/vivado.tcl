@@ -1,4 +1,3 @@
-# Vivado stage: PS7 + mlp_top on M_AXI_GP0, bitstream, reports, XSA
 # vivado -mode batch -source flow/vivado.tcl -tclargs <name>
 
 set root [file normalize [file join [file dirname [info script]] ..]]
@@ -21,7 +20,7 @@ create_bd_cell -type ip -vlnv [get_ipdefs -filter {NAME == mlp_top}] mlp_top_0
 apply_bd_automation -rule xilinx.com:bd_rule:axi4 -config {Master "/ps7/M_AXI_GP0" Clk "Auto"} \
     [get_bd_intf_pins mlp_top_0/s_axi_CTRL]
 assign_bd_address
-set_property offset 0x43C00000 [get_bd_addr_segs ps7/Data/SEG_mlp_top_0_*]   ;# MLP_BASE in main.c
+set_property offset 0x43C00000 [get_bd_addr_segs ps7/Data/SEG_mlp_top_0_*]
 set_property range 64K         [get_bd_addr_segs ps7/Data/SEG_mlp_top_0_*]
 validate_bd_design
 save_bd_design
