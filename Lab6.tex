@@ -5,7 +5,8 @@
 \setlength{\parskip}{4pt}
 \begin{document}
 {\small CMPE 240 \hfill Lab 6}\\[4pt]
-{\LARGE Accelerating an MNIST MLP on the Zybo Z7-10}
+{\LARGE Accelerating an MNIST MLP on the Zybo Z7-10}\\[3pt]
+{\small Preethika Panchagnula, Niveditha Nandakumar Kamath, Kok Ho, Nikil Thalapaneni}
 
 \section*{1. Baseline on the board}
 We ran C simulation, HLS synthesis and RTL co-simulation on the baseline wrapper. We packaged the IP, connected it to the ARM's GP0 port in Vivado and ran the Vitis app on the Zybo. For each image, our app packed the 784 pixels into 25 words. A pixel was 1 if its value was at least 128. We wrote the words over AXI-Lite and read back one digit.
