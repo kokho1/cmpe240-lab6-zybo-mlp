@@ -77,6 +77,7 @@ Activation & 14, 12, 11, 10, 9, 8, 7 & 9 bits, 91.46\% & 8 bits, 90.28\%\\\botto
 For the input, two bits were enough to store 0 and 1. The failing test kept 16 total bits but only one integer bit. That signed type cannot store $+1$ exactly.
 
 \newpage
+\small
 \section*{Resource use at different widths}
 We used the \texttt{mlp\_top\_0} row in Vivado to compare the accelerator across the five builds.
 \begin{center}\small
@@ -107,6 +108,8 @@ With the flush off, 4,534 predictions differed from C and accuracy fell to 9.60\
 We also tried polling and interrupts. With polling, the ARM read the status register 5,310,148 times for 5,000 images. With interrupts, we got one interrupt per image and zero status reads in the wait loop. Both runs matched C on every image. Polling gave us 4,176.01 images/s and interrupts gave us 4,168.84 images/s. With interrupts the ARM stopped polling, and throughput was 0.17\% lower in this run.
 
 \section*{Problems encountered}
-The Sol~4 board support package failed to build on the test laptop. We found a Sol~4 platform with the same XSA and \texttt{xparameters.h} and used its headers and libraries to build the ELF. We also found that an earlier ARM build packed pixels faster. We reran Sol~3 and Sol~4 with the same ARM build settings so we could compare them fairly.
+On our first Sol 2 board run, we measured 5.149 $\mu$s for compute and 1.52 $\mu$s for the 25 AXI writes. Both looked about four times too low. Co-simulation gave about 20.2 $\mu$s for compute, and the same writes took 6.08 $\mu$s on Sol 1.
+
+We used the same setup for both, so we checked the timer. We sent 2,000 characters over UART at 115,200 baud and counted the timer ticks. Sending those characters takes about 0.174 seconds, so we could use that to calculate the timer rate. Every later run gave 333.3 MHz, which agreed with the BSP. We then measured 20.635 $\mu$s for Sol 2 compute, close to co-simulation. We couldn’t pin down what caused the first reading, so we kept the check. The app now prints the measured timer rate and uses it for all the timings.
 
 \end{document}
