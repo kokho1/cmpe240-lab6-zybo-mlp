@@ -1,0 +1,23 @@
+
+=== MLP1 DDR Master ===
+Images: 5000
+Cache flush: 1
+Timer frequency: 333.333 MHz
+Image 0: Expected 7, Predicted 7
+Image 1: Expected 2, Predicted 2
+Image 2: Expected 1, Predicted 1
+Image 3: Expected 0, Predicted 0
+Image 4: Expected 4, Predicted 4
+
+=== DDR RESULTS ===
+Images tested: 5000
+Correct: 4600
+Accuracy: 92.00%
+Golden mismatches: 0
+Average packing: 33.273 us
+Average DDR setup: 0.946 us
+Average compute: 205.095 us
+Average read: 0.241 us
+Average total: 239.556 us
+Throughput: 4174.39 images/s
+=== DONE ===

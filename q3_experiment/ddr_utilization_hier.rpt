@@ -1,0 +1,75 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.1.1 (win64) Build 6233196 Thu Sep 11 21:27:30 MDT 2025
+| Date         : Wed Dec  2 22:38:35 2026
+| Host         : Reki running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file C:/Users/kokho/Downloads/240Lab6Vivado/240Lab6/q3_experiment/ddr_utilization_hier.rpt
+| Design       : design_1_wrapper
+| Device       : xc7z010clg400-1
+| Speed File   : -1
+| Design State : Routed
+----------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++----------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+|                               Instance                               |                                                 Module                                                 | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++----------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+| design_1_wrapper                                                     |                                                                                                  (top) |       2585 |       2493 |      50 |   42 | 2906 |     16 |      2 |          3 |
+|   design_1_i                                                         |                                                                                               design_1 |       2585 |       2493 |      50 |   42 | 2906 |     16 |      2 |          3 |
+|     mlp_top_0                                                        |                                                                                   design_1_mlp_top_0_0 |       1887 |       1816 |      48 |   23 | 1967 |     16 |      2 |          3 |
+|       inst                                                           |                                                                           design_1_mlp_top_0_0_mlp_top |       1887 |       1816 |      48 |   23 | 1967 |     16 |      2 |          3 |
+|         (inst)                                                       |                                                                           design_1_mlp_top_0_0_mlp_top |         15 |         14 |       0 |    1 |  205 |      0 |      0 |          0 |
+|         (grp_Activation_fu_273)                                      |                                                                design_1_mlp_top_0_0_mlp_top_Activation |         37 |         34 |       0 |    3 |   52 |      0 |      0 |          0 |
+|         CTRL_s_axi_U                                                 |                                                                design_1_mlp_top_0_0_mlp_top_CTRL_s_axi |        104 |        104 |       0 |    0 |  122 |      0 |      0 |          0 |
+|         gmem_m_axi_U                                                 |                                                                design_1_mlp_top_0_0_mlp_top_gmem_m_axi |        383 |        365 |       0 |   18 |  508 |      0 |      1 |          0 |
+|           load_unit_0                                                |                                                           design_1_mlp_top_0_0_mlp_top_gmem_m_axi_load |        104 |         86 |       0 |   18 |  123 |      0 |      1 |          0 |
+|             fifo_rreq                                                |                                                           design_1_mlp_top_0_0_mlp_top_gmem_m_axi_fifo |         56 |         38 |       0 |   18 |   48 |      0 |      0 |          0 |
+|           bus_read                                                   |                                                           design_1_mlp_top_0_0_mlp_top_gmem_m_axi_read |        280 |        280 |       0 |    0 |  385 |      0 |      0 |          0 |
+|             rreq_burst_conv                                          |                                                design_1_mlp_top_0_0_mlp_top_gmem_m_axi_burst_converter |        203 |        203 |       0 |    0 |  283 |      0 |      0 |          0 |
+|               burst_sequential                                       |                                               design_1_mlp_top_0_0_mlp_top_gmem_m_axi_burst_sequential |        203 |        203 |       0 |    0 |  283 |      0 |      0 |          0 |
+|                 (burst_sequential)                                   |                                               design_1_mlp_top_0_0_mlp_top_gmem_m_axi_burst_sequential |        128 |        128 |       0 |    0 |  206 |      0 |      0 |          0 |
+|                 rs_req                                               |                                                      design_1_mlp_top_0_0_mlp_top_gmem_m_axi_reg_slice |         76 |         76 |       0 |    0 |   77 |      0 |      0 |          0 |
+|             rs_rdata                                                 |                                      design_1_mlp_top_0_0_mlp_top_gmem_m_axi_reg_slice__parameterized0 |         39 |         39 |       0 |    0 |   71 |      0 |      0 |          0 |
+|         grp_mlp_top_Pipeline_L1_MAC_fu_263                           |                                                   design_1_mlp_top_0_0_mlp_top_mlp_top_Pipeline_L1_MAC |         83 |         83 |       0 |    0 |   61 |     16 |      0 |          0 |
+|           (grp_mlp_top_Pipeline_L1_MAC_fu_263)                       |                                                   design_1_mlp_top_0_0_mlp_top_mlp_top_Pipeline_L1_MAC |         22 |         22 |       0 |    0 |   59 |      0 |      0 |          0 |
+|         grp_mlp_top_Pipeline_L2_MAC_fu_253                           |                                                   design_1_mlp_top_0_0_mlp_top_mlp_top_Pipeline_L2_MAC |         95 |         94 |       0 |    1 |   44 |      0 |      1 |          1 |
+|         grp_mlp_top_Pipeline_UNPACK_fu_239                           |                                                   design_1_mlp_top_0_0_mlp_top_mlp_top_Pipeline_UNPACK |       1035 |       1035 |       0 |    0 |  875 |      0 |      0 |          0 |
+|           (grp_mlp_top_Pipeline_UNPACK_fu_239)                       |                                                   design_1_mlp_top_0_0_mlp_top_mlp_top_Pipeline_UNPACK |        217 |        217 |       0 |    0 |  873 |      0 |      0 |          0 |
+|           partset_800ns_800ns_32ns_10ns_800_1_1_U1                   |                                     design_1_mlp_top_0_0_mlp_top_partset_800ns_800ns_32ns_10ns_800_1_1 |        804 |        804 |       0 |    0 |    0 |      0 |      0 |          0 |
+|     axi_mem_intercon                                                 |                                                                            design_1_axi_mem_intercon_0 |        213 |        194 |       2 |   17 |  321 |      0 |      0 |          0 |
+|       s00_couplers                                                   |                                                                                s00_couplers_imp_7HNO1D |        213 |        194 |       2 |   17 |  321 |      0 |      0 |          0 |
+|         auto_pc                                                      |                                                                design_1_axi_mem_intercon_imp_auto_pc_0 |         54 |         52 |       2 |    0 |   95 |      0 |      0 |          0 |
+|           inst                                                       |          design_1_axi_mem_intercon_imp_auto_pc_0_axi_protocol_converter_v2_1_36_axi_protocol_converter |         54 |         52 |       2 |    0 |   95 |      0 |      0 |          0 |
+|             gen_axi4_axi3.axi3_conv_inst                             |                       design_1_axi_mem_intercon_imp_auto_pc_0_axi_protocol_converter_v2_1_36_axi3_conv |         54 |         52 |       2 |    0 |   95 |      0 |      0 |          0 |
+|               (USE_READ.USE_SPLIT_R.read_addr_inst)                  |                     design_1_axi_mem_intercon_imp_auto_pc_0_axi_protocol_converter_v2_1_36_a_axi3_conv |         10 |         10 |       0 |    0 |   57 |      0 |      0 |          0 |
+|         auto_us                                                      |                                                                design_1_axi_mem_intercon_imp_auto_us_0 |        160 |        143 |       0 |   17 |  226 |      0 |      0 |          0 |
+|           inst                                                       |                               design_1_axi_mem_intercon_imp_auto_us_0_axi_dwidth_converter_v2_1_36_top |        160 |        143 |       0 |   17 |  226 |      0 |      0 |          0 |
+|             gen_upsizer.gen_full_upsizer.axi_upsizer_inst            |                       design_1_axi_mem_intercon_imp_auto_us_0_axi_dwidth_converter_v2_1_36_axi_upsizer |        160 |        143 |       0 |   17 |  226 |      0 |      0 |          0 |
+|               USE_READ.gen_non_fifo_r_upsizer.mi_register_slice_inst |                  design_1_axi_mem_intercon_imp_auto_us_0_axi_register_slice_v2_1_35_axi_register_slice |         36 |         36 |       0 |    0 |  132 |      0 |      0 |          0 |
+|                 r.r_pipe                                             | design_1_axi_mem_intercon_imp_auto_us_0_axi_register_slice_v2_1_35_axic_register_slice__parameterized2 |         36 |         36 |       0 |    0 |  132 |      0 |      0 |          0 |
+|               USE_READ.gen_non_fifo_r_upsizer.read_data_inst         |                         design_1_axi_mem_intercon_imp_auto_us_0_axi_dwidth_converter_v2_1_36_r_upsizer |         51 |         51 |       0 |    0 |   18 |      0 |      0 |          0 |
+|               USE_READ.read_addr_inst                                |                         design_1_axi_mem_intercon_imp_auto_us_0_axi_dwidth_converter_v2_1_36_a_upsizer |         58 |         41 |       0 |   17 |   34 |      0 |      0 |          0 |
+|     axi_smc                                                          |                                                                                     design_1_axi_smc_0 |        469 |        468 |       0 |    1 |  585 |      0 |      0 |          0 |
+|       inst                                                           |                                                                             design_1_axi_smc_0_bd_afc3 |        469 |        468 |       0 |    1 |  585 |      0 |      0 |          0 |
+|         s00_entry_pipeline                                           |                                                       design_1_axi_smc_0_s00_entry_pipeline_imp_USCCV8 |        403 |        403 |       0 |    0 |  416 |      0 |      0 |          0 |
+|           s00_mmu                                                    |                                                                    design_1_axi_smc_0_bd_afc3_s00mmu_0 |        163 |        163 |       0 |    0 |  195 |      0 |      0 |          0 |
+|             inst                                                     |                                                                  design_1_axi_smc_0_sc_mmu_v1_0_15_top |        163 |        163 |       0 |    0 |  195 |      0 |      0 |          0 |
+|               gen_endpoint.decerr_slave_inst                         |                                                         design_1_axi_smc_0_sc_mmu_v1_0_15_decerr_slave |         54 |         54 |       0 |    0 |   41 |      0 |      0 |          0 |
+|               ar_reg_stall                                           |                                        design_1_axi_smc_0_sc_util_v1_0_4_axi_reg_stall__parameterized0 |         43 |         43 |       0 |    0 |   68 |      0 |      0 |          0 |
+|               aw_reg_stall                                           |                                      design_1_axi_smc_0_sc_util_v1_0_4_axi_reg_stall__parameterized0_7 |         45 |         45 |       0 |    0 |   68 |      0 |      0 |          0 |
+|           s00_si_converter                                           |                                                                    design_1_axi_smc_0_bd_afc3_s00sic_0 |        233 |        233 |       0 |    0 |  189 |      0 |      0 |          0 |
+|             inst                                                     |                                                         design_1_axi_smc_0_sc_si_converter_v1_0_15_top |        233 |        233 |       0 |    0 |  189 |      0 |      0 |          0 |
+|               gen_axilite_conv.axilite_conv_inst                     |                                                design_1_axi_smc_0_sc_si_converter_v1_0_15_axilite_conv |        231 |        231 |       0 |    0 |  185 |      0 |      0 |          0 |
+|         s00_nodes                                                    |                                                                design_1_axi_smc_0_s00_nodes_imp_Y7M43I |         45 |         45 |       0 |    0 |  130 |      0 |      0 |          0 |
++----------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

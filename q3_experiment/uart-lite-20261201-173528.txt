@@ -1,0 +1,7 @@
+
+MLP1 lite timer_Hz=333331830.0 cpu_ticks_per_timer_tick=2.000 FCLK0_CTRL=00200500
+pack_us=33.292 flush_us=0.051 setup_us=6.087 start_to_done_us=204.781 read_us=0.227
+images=5000 correct=4600 golden_mismatches=0
+batch_ticks=407107780 elapsed_s=1.221329 total_us_per_image=244.266 images/s=4093.90
+images=5000 correct=4600 golden_mismatches=0
+DONE

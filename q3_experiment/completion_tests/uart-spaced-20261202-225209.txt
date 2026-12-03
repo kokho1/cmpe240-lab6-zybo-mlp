@@ -1,0 +1,9 @@
+
+MLP1 before timer_Hz=333331997.4 cpu_ticks_per_timer_tick=2.000 FCLK0_CTRL=00200500
+policy=1 (0=continuous,1=spaced,2=interrupt) cache_flush=1
+pack_us=33.325 flush_us=0.527 setup_us=0.463 start_to_done_us=205.443 read_us=0.247
+images=5000 correct=4600 golden_mismatches=0
+batch_ticks=399627173 elapsed_s=1.198886 total_us_per_image=239.777 images/s=4170.54
+batch_status_reads=1535019 reads_per_image=307.004 done_interrupts=0
+images=5000 correct=4600 golden_mismatches=0
+DONE
