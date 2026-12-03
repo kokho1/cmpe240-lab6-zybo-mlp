@@ -1,6 +1,3 @@
-# xsdb run_board.tcl sol1
-# Set JP5 to JTAG and open the serial terminal at 115200 8N1.
-
 set sol [lindex $argv 0]
 if {$sol eq ""} {
     set sol sol1
@@ -11,7 +8,6 @@ set bit  [file join $root vivado $sol.bit]
 set init [file join $root vivado ${sol}_ps7_init.tcl]
 set elf  [file join $root vitis_ws_$sol app_$sol build app_$sol.elf]
 
-# Some builds keep ps7_init.tcl in the Vitis platform.
 if {![file exists $init]} {
     set platform [file join $root vitis_ws_$sol plat_$sol]
     set matches [glob -nocomplain -directory $platform -types f \
