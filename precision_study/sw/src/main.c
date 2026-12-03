@@ -1,4 +1,3 @@
-// Time one image from pixel packing to the predicted digit.
 
 #include <stdio.h>
 #include "xil_io.h"
@@ -7,9 +6,9 @@
 #include "test_data.h"
 
 #define MLP_BASE    XPAR_MLP_TOP_0_BASEADDR
-#define CTRL        0x00    // bit 0 = ap_start, bit 1 = ap_done
+#define CTRL        0x00
 #define PRED        0x10
-#define IMG         0x80    // img[0] at 0x80, img[1] at 0x84, ... img[24] at 0xE0
+#define IMG         0x80
 
 #define THRESH      128
 
@@ -18,9 +17,9 @@
 #define UART_BASE   XPAR_XUARTPS_0_BASEADDR
 #define UART_STATUS 0x2C
 #define UART_FIFO   0x30
-#define TX_EMPTY    0x08    // status bit 3: nothing left in the send FIFO
-#define TX_FULL     0x10    // status bit 4: send FIFO is full
-#define TX_ACTIVE   0x800   // status bit 11: a character is still being sent
+#define TX_EMPTY    0x08
+#define TX_FULL     0x10
+#define TX_ACTIVE   0x800
 
 #define N_CHARS     2000
 
@@ -42,7 +41,6 @@ int main(void)
 
     printf("\r\n=== MLP on Zybo Z7-10: %d images ===\r\n", N_IMG);
 
-    // At 115200 baud with 8N1, each character takes ten bit times.
     uart_wait_done();
     XTime_GetTime(&t0);
     for (int c = 0; c < N_CHARS; c++) {
@@ -60,7 +58,6 @@ int main(void)
     for (int i = 0; i < N_IMG; i++) {
         XTime_GetTime(&t0);
 
-        // Pixel p goes in word p / 32, bit p % 32.
         for (int w = 0; w < 25; w++) {
             unsigned int value = 0;
             unsigned int bit = 1;

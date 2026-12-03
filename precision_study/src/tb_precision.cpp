@@ -1,7 +1,3 @@
-// Testbench for the precision study (Lab 6, solution 1)
-// Same packing as tb_mlp.cpp: pixel >= 128 -> 1, pixel p goes to word p/32, bit p%32
-// argv[1] = number of images (default 5000)
-// Writes the predictions to preds_<TAG>.txt (used as golden file for the board)
 
 #include "mlp.h"
 #include <fstream>
@@ -26,7 +22,6 @@ int main(int argc, char **argv)
     }
     std::ofstream fp((std::string("preds_") + TAG + ".txt").c_str());
 
-    // print the widths used in this run
     printf("input_t  <%d,%d>\n", IN_W, IN_I);
     printf("w1_t     <%d,%d>\n", W1_W, W1_I);
     printf("w2_t     <%d,%d>\n", W2_W, W2_I);

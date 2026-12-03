@@ -1,22 +1,8 @@
-// CMPE 240 Lab 6 - ARM bare-metal app for the MLP IP (same app for every design point)
-//
-// For each image:
-//   1. binarize + pack 784 pixels into 25 words (pixel p -> word p/32, bit p%32)
-//   2. write the 25 words to the IP over AXI-Lite (M_AXI_GP0)
-//   3. write ap_start, poll until ap_done
-//   4. read the predicted digit
-//
-// Timing (XTime_GetTime, global timer = CPU clock / 2):
-//   t0 ... pack ... t1 ... 25 writes ... t2 ... ap_start + poll ap_done ... t3 ... read pred ... t4
-//   compute time = t3 - t2   (ap_start write -> ap_done seen by polling)
-//   total time   = t4 - t0   (pack + 25 writes + start/poll + read pred)
-// Register map comes from the HLS driver header (xmlp_top_hw.h), same for every solution.
 
 #include <stdio.h>
 #include "xil_io.h"
 #include "xil_types.h"
-#include "xparameters.h"   // XPAR_CPU_CORE_CLOCK_FREQ_HZ
-// Vitis 2025.x (SDT flow): XTime/XTime_GetTime/COUNTS_PER_SECOND moved to xiltimer.h
+#include "xparameters.h"
 #if __has_include("xtime_l.h")
 #include "xtime_l.h"
 #else
@@ -24,31 +10,26 @@
 #endif
 #include "test_data.h"
 
-// Base address set in vivado/build_hw.tcl (assign_bd_address -offset 0x43C00000)
 #define MLP_BASE        0x43C00000U
 
-#define REG_CTRL        0x00    // bit0 ap_start, bit1 ap_done (clear on read), bit2 ap_idle
+#define REG_CTRL        0x00
 #define REG_PRED        0x10
-#define REG_IMG_BASE    0x80    // 25 words: 0x80, 0x84, ... 0xE0
+#define REG_IMG_BASE    0x80
 
-#define GTIMER_CTRL     0xF8F00208U   // Cortex-A9 global timer control register
-#define THRESH          128     // same binarization threshold as the C testbench
+#define GTIMER_CTRL     0xF8F00208U
+#define THRESH          128
 
 #ifndef COUNTS_PER_SECOND
 #error "COUNTS_PER_SECOND not defined by xtime_l.h - see README, Problems section"
 #endif
 
-// ---- clock check (temporary) -------------------------------------------------
-// 1 = run a timer calibration at start-up: global timer vs CPU cycle counter, plus a
-//     (the global-timer calibration below always runs).
-#define CLOCK_CHECK 0   // 1 = also print compute time in CPU cycles for the first 5 images
+#define CLOCK_CHECK 0
 
-// Cortex-A9 PMU cycle counter (PMCCNTR): counts CPU clock cycles (666.67 MHz on the Zybo)
 static inline void ccnt_start(void)
 {
-    u32 v = (1U << 0) | (1U << 2);                         // PMCR: E=1 enable, C=1 reset CCNT
+    u32 v = (1U << 0) | (1U << 2);
     __asm__ volatile("mcr p15, 0, %0, c9, c12, 0" :: "r"(v));
-    v = 1U << 31;                                          // PMCNTENSET: enable CCNT
+    v = 1U << 31;
     __asm__ volatile("mcr p15, 0, %0, c9, c12, 1" :: "r"(v));
 }
 static inline u32 ccnt_read(void)
@@ -58,7 +39,6 @@ static inline u32 ccnt_read(void)
     return v;
 }
 
-// Global-timer rate actually measured at start-up (ticks per second), see main()
 static double timer_hz = (double)COUNTS_PER_SECOND;
 
 static double ticks_to_us(u64 t)
@@ -78,12 +58,9 @@ int main(void)
     printf("Images: %d, threshold: %d, BSP timer: %u counts/s\r\n",
            N_IMG, THRESH, (unsigned)COUNTS_PER_SECOND);
 
-    // Start the Cortex-A9 global timer (base 0xF8F00200, control reg at +0x08, bit 0 = enable).
-    // In Vitis 2025.x (xiltimer) XTime_GetTime() only reads the counter; the timer is started
-    // only by the first sleep()/usleep() call. With JTAG boot (no FSBL) it would stay at 0.
     printf("Global timer CTRL before init = 0x%08x\r\n", (unsigned)Xil_In32(GTIMER_CTRL));
-    Xil_Out32(GTIMER_CTRL, 0x0);       // stop
-    Xil_Out32(GTIMER_CTRL, 0x1);       // enable, prescaler 0 -> should count at CPU clock / 2
+    Xil_Out32(GTIMER_CTRL, 0x0);
+    Xil_Out32(GTIMER_CTRL, 0x1);
     XTime_GetTime(&ta);
     for (volatile int d = 0; d < 1000; d++) { }
     XTime_GetTime(&tb);
@@ -92,9 +69,6 @@ int main(void)
         return 1;
     }
 
-    // Calibrate the global timer against the CPU cycle counter (PMCCNTR, CPU clock).
-    // On this board/BSP the timer was found to tick at CPU/8 instead of CPU/2, so the
-    // rate is measured here instead of trusting COUNTS_PER_SECOND.
     {
         XTime g0, g1;
         ccnt_start();
@@ -103,7 +77,7 @@ int main(void)
         for (volatile int d = 0; d < 2000000; d++) { }
         XTime_GetTime(&g1);
         u32 c1 = ccnt_read();
-        double ratio = (double)(c1 - c0) / (double)(g1 - g0);     // CPU cycles per tick
+        double ratio = (double)(c1 - c0) / (double)(g1 - g0);
         timer_hz = (double)XPAR_CPU_CORE_CLOCK_FREQ_HZ / ratio;
         printf("Timer calibration: %lu CPU cycles / %llu ticks = %.3f CPU cycles per tick\r\n",
                (unsigned long)(c1 - c0), (unsigned long long)(g1 - g0), ratio);
@@ -111,13 +85,11 @@ int main(void)
                timer_hz / 1e6, (double)COUNTS_PER_SECOND / 1e6);
     }
 
-    // cost of one XTime_GetTime call, to state the measurement overhead
     XTime_GetTime(&ta);
     XTime_GetTime(&tb);
     printf("XTime_GetTime overhead: %llu ticks (%.3f us)\r\n",
            (unsigned long long)(tb - ta), ticks_to_us(tb - ta));
 
-    // IP must be idle before the first start
     if ((Xil_In32(MLP_BASE + REG_CTRL) & 0x4) == 0) {
         printf("ERROR: IP not idle (CTRL = 0x%08x). Check bitstream/address.\r\n",
                (unsigned)Xil_In32(MLP_BASE + REG_CTRL));
@@ -127,20 +99,17 @@ int main(void)
     for (int i = 0; i < N_IMG; i++) {
         XTime_GetTime(&t0);
 
-        // 1. binarize and pack
         for (int w = 0; w < 25; w++) words[w] = 0;
         for (int p = 0; p < 784; p++) {
             if (test_img[i][p] >= THRESH) words[p >> 5] |= (1U << (p & 31));
         }
         XTime_GetTime(&t1);
 
-        // 2. 25 AXI-Lite writes
         for (int w = 0; w < 25; w++) {
             Xil_Out32(MLP_BASE + REG_IMG_BASE + 4 * w, words[w]);
         }
         XTime_GetTime(&t2);
 
-        // 3. start and poll for done
 #if CLOCK_CHECK
         u32 cc0 = ccnt_read();
 #endif
@@ -151,13 +120,12 @@ int main(void)
         u32 cc_compute = ccnt_read() - cc0;
 #endif
 
-        // 4. read result
         u32 pred = Xil_In32(MLP_BASE + REG_PRED);
         XTime_GetTime(&t4);
 
         if ((int)pred == test_label[i]) correct++;
         if (!HAVE_GOLDEN || (int)pred == golden_pred[i]) match_golden++;
-        else if (mismatches++ < 20) {   // print the first 20 mismatches only
+        else if (mismatches++ < 20) {
             printf("  img %d: board %u, C sim %u\r\n", i, (unsigned)pred, golden_pred[i]);
         }
 
