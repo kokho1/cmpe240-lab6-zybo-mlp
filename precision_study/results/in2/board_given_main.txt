@@ -1,0 +1,28 @@
+=~=~=~=~=~=~=~=~=~=~=~= PuTTY log 2026.12.02 11:08:49 =~=~=~=~=~=~=~=~=~=~=~=
+
+=== CMPE 240 Lab 6: MLP on Zybo Z7-10 ===
+Images: 5000, threshold: 128, BSP timer: 333333343 counts/s
+Global timer CTRL before init = 0x00000000
+Timer calibration: 18500217 CPU cycles / 9250073 ticks = 2.000 CPU cycles per tick
+Global timer rate used: 333.332 MHz (BSP assumes 333.333 MHz)
+XTime_GetTime overhead: 26 ticks (0.078 us)
+img 0: label 7 pred 7  compute 204.77 us  total 243.76 us
+img 1: label 2 pred 2  compute 204.83 us  total 244.73 us
+img 2: label 1 pred 1  compute 204.73 us  total 242.70 us
+img 3: label 0 pred 0  compute 204.73 us  total 246.04 us
+img 4: label 4 pred 4  compute 204.79 us  total 244.00 us
+
+--- Results over 5000 images ---
+Accuracy            : 4600 / 5000 = 92.00 %
+Match C simulation  : 5000 / 5000
+Avg pack (binarize) : 33.095 us
+Avg 25 AXI writes   : 6.077 us
+Avg compute (start->done): 204.704 us  (min 204.694, max 204.835)
+Avg read pred       : 0.233 us
+Avg total per image : 244.110 us
+Throughput (total)  : 4096.5 images/s
+=== done ===
+
+=== CMPE 240 Lab 6: MLP on Zybo Z7-10 ===
+Images: 5000, threshold: 128, BSP timer: 333333343 counts/s
+Global timer CTRL before init = 0x00000000

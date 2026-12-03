@@ -1,0 +1,706 @@
+
+****** vitis-run v2025.1 (64-bit)
+  **** SW Build 6137779 on 2025-05-21-18:10:16
+  **** Start of session at: Wed Dec  2 11:15:29 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+  **** HLS Build v2025.1 6135595
+Sourcing Tcl script 'C:/Ad_comp_arch/lab6/lab6_q2/flow/hls.tcl'
+INFO: [HLS 200-1510] Running: open_component -reset hls -flow_target vivado 
+INFO: [HLS 200-10] Creating and opening component 'C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls'.
+INFO: [HLS 200-10] Cleaning up the component database.
+INFO: [HLS 200-1505] Using flow_target 'vivado'
+Resolution: For help on HLS 200-1505 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2025.1%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-2176] Writing Vitis IDE component file C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/vitis-comp.json
+INFO: [HLS 200-1915] Writing HLS config ini file C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls_config.cfg
+INFO: [HLS 200-1510] Running: add_files C:/Ad_comp_arch/lab6/lab6_q2/src/mlp1.cpp -cflags -DW1_W=6 -DW2_W=6 
+INFO: [HLS 200-10] Adding design file 'C:/Ad_comp_arch/lab6/lab6_q2/src/mlp1.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files C:/Ad_comp_arch/lab6/lab6_q2/src/activation.cpp -cflags -DW1_W=6 -DW2_W=6 
+INFO: [HLS 200-10] Adding design file 'C:/Ad_comp_arch/lab6/lab6_q2/src/activation.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files C:/Ad_comp_arch/lab6/lab6_q2/src/wrapper.cpp -cflags -DW1_W=6 -DW2_W=6 
+INFO: [HLS 200-10] Adding design file 'C:/Ad_comp_arch/lab6/lab6_q2/src/wrapper.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb C:/Ad_comp_arch/lab6/lab6_q2/src/tb_precision.cpp -cflags -DW1_W=6 -DW2_W=6 -DSWEEP_REPORT_ONLY 
+INFO: [HLS 200-10] Adding test bench file 'C:/Ad_comp_arch/lab6/lab6_q2/src/tb_precision.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb C:/Ad_comp_arch/lab6/lab6_q2/src/x_test.dat 
+INFO: [HLS 200-10] Adding test bench file 'C:/Ad_comp_arch/lab6/lab6_q2/src/x_test.dat' to the project
+INFO: [HLS 200-1510] Running: add_files -tb C:/Ad_comp_arch/lab6/lab6_q2/src/y_test.dat 
+INFO: [HLS 200-10] Adding test bench file 'C:/Ad_comp_arch/lab6/lab6_q2/src/y_test.dat' to the project
+INFO: [HLS 200-1510] Running: set_top mlp_top 
+INFO: [HLS 200-1510] Running: set_part xc7z010clg400-1 
+INFO: [HLS 200-1611] Setting target device to 'xc7z010-clg400-1'
+INFO: [HLS 200-1510] Running: create_clock -period 10 
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
+INFO: [HLS 200-1510] Running: csim_design 
+INFO: [HLS 200-1915] Writing HLS config ini file C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls_config.cfg
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [SIM 211-4] CSIM will launch CLANG as the compiler.
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+   Compiling ../../../../../../src/tb_precision.cpp in debug mode
+   Compiling ../../../../../../src/wrapper.cpp in debug mode
+   Compiling ../../../../../../src/activation.cpp in debug mode
+   Compiling ../../../../../../src/mlp1.cpp in debug mode
+   Generating csim.exe
+In file included from ../../../../../../src/tb_precision.cpp:6:
+In file included from ../../../../../../src/mlp.h:4:
+In file included from ../../../../../../src/activation.h:10:
+In file included from C:/Xilinx/2025.1/Vitis/include/ap_fixed.h:9:
+In file included from C:/Xilinx/2025.1/Vitis/include/etc/ap_common.h:677:
+In file included from C:/Xilinx/2025.1/Vitis/include/etc/ap_private.h:68:
+In file included from C:/Xilinx/2025.1/Vitis/include/hls_half.h:26:
+In file included from C:/Xilinx/2025.1/Vitis/include/etc/hls_half_fpo.h:19:
+In file included from C:/Xilinx/2025.1/Vitis/include/hls_fpo.h:140:
+In file included from C:/Xilinx/2025.1/Vitis/include/floating_point_v7_1_bitacc_cmodel.h:150:
+C:/Xilinx/2025.1/Vitis/include/gmp.h:58:9: warning: '__GMP_LIBGMP_DLL' macro redefined [-Wmacro-redefined]
+#define __GMP_LIBGMP_DLL  0
+        ^
+C:/Xilinx/2025.1/Vitis/include/floating_point_v7_1_bitacc_cmodel.h:142:9: note: previous definition is here
+#define __GMP_LIBGMP_DLL 1
+        ^
+1 warning generated.
+In file included from ../../../../../../src/wrapper.cpp:1:
+In file included from ../../../../../../src/mlp.h:4:
+In file included from ../../../../../../src/activation.h:10:
+In file included from C:/Xilinx/2025.1/Vitis/include/ap_fixed.h:9:
+In file included from C:/Xilinx/2025.1/Vitis/include/etc/ap_common.h:677:
+In file included from C:/Xilinx/2025.1/Vitis/include/etc/ap_private.h:68:
+In file included from C:/Xilinx/2025.1/Vitis/include/hls_half.h:26:
+In file included from C:/Xilinx/2025.1/Vitis/include/etc/hls_half_fpo.h:19:
+In file included from C:/Xilinx/2025.1/Vitis/include/hls_fpo.h:140:
+In file included from C:/Xilinx/2025.1/Vitis/include/floating_point_v7_1_bitacc_cmodel.h:150:
+C:/Xilinx/2025.1/Vitis/include/gmp.h:58:9: warning: '__GMP_LIBGMP_DLL' macro redefined [-Wmacro-redefined]
+#define __GMP_LIBGMP_DLL  0
+        ^
+C:/Xilinx/2025.1/Vitis/include/floating_point_v7_1_bitacc_cmodel.h:142:9: note: previous definition is here
+#define __GMP_LIBGMP_DLL 1
+        ^
+1 warning generated.
+In file included from ../../../../../../src/activation.cpp:1:
+In file included from ../../../../../../src/activation.h:10:
+In file included from C:/Xilinx/2025.1/Vitis/include/ap_fixed.h:9:
+In file included from C:/Xilinx/2025.1/Vitis/include/etc/ap_common.h:677:
+In file included from C:/Xilinx/2025.1/Vitis/include/etc/ap_private.h:68:
+In file included from C:/Xilinx/2025.1/Vitis/include/hls_half.h:26:
+In file included from C:/Xilinx/2025.1/Vitis/include/etc/hls_half_fpo.h:19:
+In file included from C:/Xilinx/2025.1/Vitis/include/hls_fpo.h:140:
+In file included from C:/Xilinx/2025.1/Vitis/include/floating_point_v7_1_bitacc_cmodel.h:150:
+C:/Xilinx/2025.1/Vitis/include/gmp.h:58:9: warning: '__GMP_LIBGMP_DLL' macro redefined [-Wmacro-redefined]
+#define __GMP_LIBGMP_DLL  0
+        ^
+C:/Xilinx/2025.1/Vitis/include/floating_point_v7_1_bitacc_cmodel.h:142:9: note: previous definition is here
+#define __GMP_LIBGMP_DLL 1
+        ^
+1 warning generated.
+In file included from ../../../../../../src/mlp1.cpp:1:
+In file included from ../../../../../../src/mlp.h:4:
+In file included from ../../../../../../src/activation.h:10:
+In file included from C:/Xilinx/2025.1/Vitis/include/ap_fixed.h:9:
+In file included from C:/Xilinx/2025.1/Vitis/include/etc/ap_common.h:677:
+In file included from C:/Xilinx/2025.1/Vitis/include/etc/ap_private.h:68:
+In file included from C:/Xilinx/2025.1/Vitis/include/hls_half.h:26:
+In file included from C:/Xilinx/2025.1/Vitis/include/etc/hls_half_fpo.h:19:
+In file included from C:/Xilinx/2025.1/Vitis/include/hls_fpo.h:140:
+In file included from C:/Xilinx/2025.1/Vitis/include/floating_point_v7_1_bitacc_cmodel.h:150:
+C:/Xilinx/2025.1/Vitis/include/gmp.h:58:9: warning: '__GMP_LIBGMP_DLL' macro redefined [-Wmacro-redefined]
+#define __GMP_LIBGMP_DLL  0
+        ^
+C:/Xilinx/2025.1/Vitis/include/floating_point_v7_1_bitacc_cmodel.h:142:9: note: previous definition is here
+#define __GMP_LIBGMP_DLL 1
+        ^
+1 warning generated.
+input_t  <16,2>
+w1_t     <6,2>
+w2_t     <6,3>
+acc1_t   <32,7>
+NL_inp   <16,4>
+NL_out   <16,4>
+Accuracy: 4325/5000 = 86.50%
+RESULT,baseline,5000,4325,86.50
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-2161] Finished Command csim_design Elapsed time: 00:02:22; Allocated memory: 2.117 MB.
+INFO: [HLS 200-1510] Running: csynth_design 
+INFO: [HLS 200-1915] Writing HLS config ini file C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls_config.cfg
+INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 11.037 seconds; current allocated memory: 147.980 MB.
+INFO: [HLS 200-10] Analyzing design file 'C:/Ad_comp_arch/lab6/lab6_q2/src/wrapper.cpp' ... 
+INFO: [HLS 200-10] Analyzing design file 'C:/Ad_comp_arch/lab6/lab6_q2/src/activation.cpp' ... 
+INFO: [HLS 200-10] Analyzing design file 'C:/Ad_comp_arch/lab6/lab6_q2/src/mlp1.cpp' ... 
+INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 1 seconds. CPU system time: 1 seconds. Elapsed time: 57.588 seconds; current allocated memory: 150.656 MB.
+INFO: [HLS 200-777] Using interface defaults for 'Vivado' flow target.
+INFO: [HLS 200-1995] There were 5,009 instructions in the design after the 'Compile/Link' phase of compilation. See the Design Size Report for more details (C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 508 instructions in the design after the 'Unroll/Inline (step 1)' phase of compilation. See the Design Size Report for more details (C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 250 instructions in the design after the 'Unroll/Inline (step 2)' phase of compilation. See the Design Size Report for more details (C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 153 instructions in the design after the 'Unroll/Inline (step 3)' phase of compilation. See the Design Size Report for more details (C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 141 instructions in the design after the 'Unroll/Inline (step 4)' phase of compilation. See the Design Size Report for more details (C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 139 instructions in the design after the 'Array/Struct (step 1)' phase of compilation. See the Design Size Report for more details (C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 139 instructions in the design after the 'Array/Struct (step 2)' phase of compilation. See the Design Size Report for more details (C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 139 instructions in the design after the 'Array/Struct (step 3)' phase of compilation. See the Design Size Report for more details (C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 139 instructions in the design after the 'Array/Struct (step 4)' phase of compilation. See the Design Size Report for more details (C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 145 instructions in the design after the 'Array/Struct (step 5)' phase of compilation. See the Design Size Report for more details (C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 145 instructions in the design after the 'Performance (step 1)' phase of compilation. See the Design Size Report for more details (C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 141 instructions in the design after the 'Performance (step 2)' phase of compilation. See the Design Size Report for more details (C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 139 instructions in the design after the 'Performance (step 3)' phase of compilation. See the Design Size Report for more details (C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 139 instructions in the design after the 'Performance (step 4)' phase of compilation. See the Design Size Report for more details (C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 143 instructions in the design after the 'HW Transforms (step 1)' phase of compilation. See the Design Size Report for more details (C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 157 instructions in the design after the 'HW Transforms (step 2)' phase of compilation. See the Design Size Report for more details (C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 214-178] Inlining function 'mlp_core(ap_uint<800>, ap_fixed<16, 4, (ap_q_mode)5, (ap_o_mode)3, 0>*)' into 'mlp_top(ap_uint<32>*, ap_uint<32>*)' (C:/Ad_comp_arch/lab6/lab6_q2/src/wrapper.cpp:7:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZL5coeff': Complete partitioning on dimension 1. Complete partitioning on dimension 2. (C:/Ad_comp_arch/lab6/lab6_q2/src/mlp1.cpp:7:0)
+INFO: [HLS 214-376] automatically set the pipeline for Loop< ARGMAX> at C:/Ad_comp_arch/lab6/lab6_q2/src/wrapper.cpp:24:13 
+INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 19.245 seconds; current allocated memory: 152.727 MB.
+INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.005 seconds; current allocated memory: 152.727 MB.
+INFO: [HLS 200-10] Starting code transformations ...
+INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.204 seconds; current allocated memory: 158.922 MB.
+INFO: [HLS 200-10] Checking synthesizability ...
+WARNING: [SYNCHK 200-23] C:/Ad_comp_arch/lab6/lab6_q2/src/wrapper.cpp:16: variable-indexed range selection may cause suboptimal QoR.
+INFO: [SYNCHK 200-10] 0 error(s), 1 warning(s).
+INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.104 seconds; current allocated memory: 162.820 MB.
+INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 0 seconds. CPU system time: 1 seconds. Elapsed time: 0.243 seconds; current allocated memory: 184.992 MB.
+INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.351 seconds; current allocated memory: 223.984 MB.
+INFO: [HLS 200-10] Starting hardware synthesis ...
+INFO: [HLS 200-10] Synthesizing 'mlp_top' ...
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'mlp_top_Pipeline_UNPACK' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'UNPACK'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'UNPACK'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.511 seconds; current allocated memory: 227.574 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.069 seconds; current allocated memory: 228.684 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'mlp_top_Pipeline_L2_MAC' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'L2_MAC'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 4, loop 'L2_MAC'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.083 seconds; current allocated memory: 228.781 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.044 seconds; current allocated memory: 228.789 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'mlp_top_Pipeline_L1_MAC' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'L1_MAC'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 3, loop 'L1_MAC'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.108 seconds; current allocated memory: 228.832 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.049 seconds; current allocated memory: 228.836 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'Activation' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln22) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln21) to 3 in order to utilize available DSP registers.
+INFO: [SCHED 204-61] Pipelining function 'Activation'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 7, function 'Activation'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.09 seconds; current allocated memory: 228.965 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.048 seconds; current allocated memory: 228.977 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'mlp_top_Pipeline_ARGMAX' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'ARGMAX'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 3, loop 'ARGMAX'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.081 seconds; current allocated memory: 229.008 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 229.008 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'mlp_top' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.105 seconds; current allocated memory: 229.141 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.074 seconds; current allocated memory: 229.277 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'mlp_top_Pipeline_UNPACK' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'mlp_top_Pipeline_UNPACK' pipeline 'UNPACK' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'partset_800ns_800ns_32ns_10ns_800_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'mlp_top_Pipeline_UNPACK'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 1.548 seconds; current allocated memory: 231.207 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'mlp_top_Pipeline_L2_MAC' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'mlp_top_Pipeline_L2_MAC' pipeline 'L2_MAC' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'mul_16s_6s_22_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'mlp_top_Pipeline_L2_MAC'.
+INFO: [RTMG 210-279] Implementing memory 'mlp_top_mlp_top_Pipeline_L2_MAC_W2_ROM_AUTO_1R' using auto ROMs.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.3 seconds; current allocated memory: 232.863 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'mlp_top_Pipeline_L1_MAC' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'mlp_top_Pipeline_L1_MAC' pipeline 'L1_MAC' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'bitselect_1ns_800ns_10ns_1_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'mlp_top_Pipeline_L1_MAC'.
+INFO: [RTMG 210-279] Implementing memory 'mlp_top_mlp_top_Pipeline_L1_MAC_W1_ROM_AUTO_1R' using auto ROMs.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.423 seconds; current allocated memory: 236.504 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'Activation' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_16s_13s_24ns_28_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_16s_9s_23ns_25_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'Activation'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 1 seconds. Elapsed time: 0.379 seconds; current allocated memory: 236.898 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'mlp_top_Pipeline_ARGMAX' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'mlp_top_Pipeline_ARGMAX' pipeline 'ARGMAX' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'mlp_top_Pipeline_ARGMAX'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.39 seconds; current allocated memory: 236.934 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'mlp_top' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+WARNING: [RTGEN 206-101] Design contains AXI ports. Reset is fixed to synchronous and active low.
+INFO: [RTGEN 206-500] Setting interface mode on port 'mlp_top/img' to 's_axilite & ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'mlp_top/pred_r' to 's_axilite & ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on function 'mlp_top' to 's_axilite & ap_ctrl_hs'.
+INFO: [RTGEN 206-100] Bundling port 'pred_r', 'img' and 'return' to AXI-Lite port CTRL.
+INFO: [RTGEN 206-100] Generating core module 'mul_4ns_6ns_8_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'mlp_top'.
+INFO: [RTMG 210-279] Implementing memory 'mlp_top_b1_ROM_AUTO_1R' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'mlp_top_b2_ROM_AUTO_1R' using auto ROMs.
+INFO: [RTMG 210-278] Implementing memory 'mlp_top_a1_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'mlp_top_y_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.531 seconds; current allocated memory: 237.238 MB.
+INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 0 seconds. CPU system time: 1 seconds. Elapsed time: 2.125 seconds; current allocated memory: 242.238 MB.
+INFO: [HLS 200-111] Finished Updating report files: CPU user time: 1 seconds. CPU system time: 1 seconds. Elapsed time: 1.664 seconds; current allocated memory: 246.629 MB.
+INFO: [VHDL 208-304] Generating VHDL RTL for mlp_top.
+INFO: [VLOG 209-307] Generating Verilog RTL for mlp_top.
+INFO: [HLS 200-790] **** Loop Constraint Status: All loop constraints were satisfied.
+INFO: [HLS 200-789] **** Estimated Fmax: 142.63 MHz
+INFO: [HLS 200-2161] Finished Command csynth_design Elapsed time: 00:01:37; Allocated memory: 98.953 MB.
+INFO: [HLS 200-1510] Running: cosim_design -argv 20 
+INFO: [HLS 200-1915] Writing HLS config ini file C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls_config.cfg
+INFO: [COSIM 212-47] Using XSIM for RTL simulation.
+INFO: [COSIM 212-14] Instrumenting C test bench ...
+   Build using "C:/Xilinx/2025.1/Vitis/win64/tools/vcxx/libexec/clang++"
+   Compiling mlp1.cpp_pre.cpp.tb.cpp
+   Compiling apatb_mlp_top.cpp
+   Compiling activation.cpp_pre.cpp.tb.cpp
+   Compiling tb_precision.cpp_pre.cpp.tb.cpp
+   Compiling wrapper.cpp_pre.cpp.tb.cpp
+   Compiling apatb_mlp_top_ir.ll
+   Generating cosim.tv.exe
+INFO: [COSIM 212-302] Starting C TB testing ... 
+input_t  <16,2>
+w1_t     <6,2>
+w2_t     <6,3>
+acc1_t   <32,7>
+NL_inp   <16,4>
+NL_out   <16,4>
+Accuracy: 18/20 = 90.00%
+RESULT,baseline,20,18,90.00
+INFO: [COSIM 212-333] Generating C post check test bench ...
+INFO: [COSIM 212-12] Generating RTL test bench ...
+find not read role field
+INFO: [COSIM 212-1] *** C/RTL co-simulation file generation completed. ***
+INFO: [COSIM 212-323] Starting verilog simulation. 
+INFO: [COSIM 212-15] Starting XSIM ...
+
+C:\Ad_comp_arch\lab6\lab6_q2\runs\w6\hls\hls\sim\verilog>set PATH= 
+
+C:\Ad_comp_arch\lab6\lab6_q2\runs\w6\hls\hls\sim\verilog>call C:/Xilinx/2025.1/Vivado/bin/xelab xil_defaultlib.apatb_mlp_top_top xil_defaultlib.glbl -Oenable_linking_all_libraries -prj mlp_top.prj -L smartconnect_v1_0 -L axi_protocol_checker_v1_1_12 -L axi_protocol_checker_v1_1_13 -L axis_protocol_checker_v1_1_11 -L axis_protocol_checker_v1_1_12 -L xil_defaultlib -L unisims_ver -L xpm  -L floating_point_v7_1_20 -L floating_point_v7_0_25 --lib "ieee_proposed=./ieee_proposed" -L uvm -relax -i ./svr -i ./axivip -i ./svtb -i ./file_agent -i ./mlp_top_subsystem  -s mlp_top  
+Vivado Simulator v2025.1.0
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/Xilinx/2025.1/Vivado/bin/unwrapped/win64.o/xelab.exe xil_defaultlib.apatb_mlp_top_top xil_defaultlib.glbl -Oenable_linking_all_libraries -prj mlp_top.prj -L smartconnect_v1_0 -L axi_protocol_checker_v1_1_12 -L axi_protocol_checker_v1_1_13 -L axis_protocol_checker_v1_1_11 -L axis_protocol_checker_v1_1_12 -L xil_defaultlib -L unisims_ver -L xpm -L floating_point_v7_1_20 -L floating_point_v7_0_25 --lib ieee_proposed=./ieee_proposed -L uvm -relax -i ./svr -i ./axivip -i ./svtb -i ./file_agent -i ./mlp_top_subsystem -s mlp_top 
+Multi-threading is on. Using 6 slave threads.
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/sim/verilog/glbl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module glbl
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/sim/verilog/mlp_top.autotb.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module apatb_mlp_top_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/sim/verilog/mlp_top.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mlp_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/sim/verilog/mlp_top_a1_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mlp_top_a1_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/sim/verilog/mlp_top_Activation.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mlp_top_Activation
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/sim/verilog/mlp_top_b1_ROM_AUTO_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mlp_top_b1_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/sim/verilog/mlp_top_b2_ROM_AUTO_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mlp_top_b2_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/sim/verilog/mlp_top_bitselect_1ns_800ns_10ns_1_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mlp_top_bitselect_1ns_800ns_10ns_1_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/sim/verilog/mlp_top_CTRL_s_axi.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mlp_top_CTRL_s_axi
+INFO: [VRFC 10-311] analyzing module mlp_top_CTRL_s_axi_ram
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/sim/verilog/mlp_top_flow_control_loop_pipe_sequential_init.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mlp_top_flow_control_loop_pipe_sequential_init
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/sim/verilog/mlp_top_mac_muladd_16s_13s_24ns_28_4_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mlp_top_mac_muladd_16s_13s_24ns_28_4_1_DSP48_0
+INFO: [VRFC 10-311] analyzing module mlp_top_mac_muladd_16s_13s_24ns_28_4_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/sim/verilog/mlp_top_mac_muladd_16s_9s_23ns_25_4_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mlp_top_mac_muladd_16s_9s_23ns_25_4_1_DSP48_0
+INFO: [VRFC 10-311] analyzing module mlp_top_mac_muladd_16s_9s_23ns_25_4_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/sim/verilog/mlp_top_mlp_top_Pipeline_ARGMAX.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mlp_top_mlp_top_Pipeline_ARGMAX
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/sim/verilog/mlp_top_mlp_top_Pipeline_L1_MAC.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mlp_top_mlp_top_Pipeline_L1_MAC
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/sim/verilog/mlp_top_mlp_top_Pipeline_L1_MAC_W1_ROM_AUTO_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mlp_top_mlp_top_Pipeline_L1_MAC_W1_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/sim/verilog/mlp_top_mlp_top_Pipeline_L2_MAC.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mlp_top_mlp_top_Pipeline_L2_MAC
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/sim/verilog/mlp_top_mlp_top_Pipeline_L2_MAC_W2_ROM_AUTO_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mlp_top_mlp_top_Pipeline_L2_MAC_W2_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/sim/verilog/mlp_top_mlp_top_Pipeline_UNPACK.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mlp_top_mlp_top_Pipeline_UNPACK
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/sim/verilog/mlp_top_mul_16s_6s_22_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mlp_top_mul_16s_6s_22_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/sim/verilog/mlp_top_mul_4ns_6ns_8_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mlp_top_mul_4ns_6ns_8_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/sim/verilog/mlp_top_partset_800ns_800ns_32ns_10ns_800_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mlp_top_partset_800ns_800ns_32ns_10ns_800_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/sim/verilog/mlp_top_y_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mlp_top_y_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/sim/verilog/dataflow_monitor.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module dataflow_monitor
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/sim/verilog/file_agent/file_agent_pkg.sv" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/sim/verilog/axivip/axi_pkg.sv" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/sim/verilog/axivip/axi_if.sv" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/sim/verilog/mlp_top_subsystem/mlp_top_subsystem_pkg.sv" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/sim/verilog/svtb/misc_interface.sv" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/sim/verilog/svtb/sv_module_top.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module sv_module_top
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+WARNING: [XSIM 43-4099] "/proj/primebuilds/9999.0_PRIME_0428_0031/installs/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 4356. Module uvm_pkg doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/proj/primebuilds/9999.0_PRIME_0428_0031/installs/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 4356. Module uvm_pkg doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4468] File : /proj/primebuilds/9999.0_PRIME_0428_0031/installs/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv, Line : 25994, RANDC variable size more than 8 bits. This will be treated as a RAND variable instead.
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package xil_defaultlib.$unit_sv_module_top_sv
+Compiling package uvm.uvm_pkg
+Compiling package std.std
+Compiling package xil_defaultlib.axi_pkg
+Compiling package xil_defaultlib.mlp_top_subsystem_pkg
+Compiling package xil_defaultlib.file_agent_pkg
+Compiling package xil_defaultlib.$unit_dataflow_monitor_sv
+Compiling module xil_defaultlib.mlp_top_b1_ROM_AUTO_1R
+Compiling module xil_defaultlib.mlp_top_b2_ROM_AUTO_1R
+Compiling module xil_defaultlib.mlp_top_a1_RAM_AUTO_1R1W
+Compiling module xil_defaultlib.mlp_top_y_RAM_AUTO_1R1W
+Compiling module xil_defaultlib.mlp_top_partset_800ns_800ns_32ns...
+Compiling module xil_defaultlib.mlp_top_flow_control_loop_pipe_s...
+Compiling module xil_defaultlib.mlp_top_mlp_top_Pipeline_UNPACK
+Compiling module xil_defaultlib.mlp_top_mlp_top_Pipeline_ARGMAX
+Compiling module xil_defaultlib.mlp_top_mlp_top_Pipeline_L2_MAC_...
+Compiling module xil_defaultlib.mlp_top_mul_16s_6s_22_1_1(NUM_ST...
+Compiling module xil_defaultlib.mlp_top_mlp_top_Pipeline_L2_MAC
+Compiling module xil_defaultlib.mlp_top_mlp_top_Pipeline_L1_MAC_...
+Compiling module xil_defaultlib.mlp_top_bitselect_1ns_800ns_10ns...
+Compiling module xil_defaultlib.mlp_top_mlp_top_Pipeline_L1_MAC
+Compiling module xil_defaultlib.mlp_top_mac_muladd_16s_9s_23ns_2...
+Compiling module xil_defaultlib.mlp_top_mac_muladd_16s_9s_23ns_2...
+Compiling module xil_defaultlib.mlp_top_mac_muladd_16s_13s_24ns_...
+Compiling module xil_defaultlib.mlp_top_mac_muladd_16s_13s_24ns_...
+Compiling module xil_defaultlib.mlp_top_Activation
+Compiling module xil_defaultlib.mlp_top_CTRL_s_axi_ram(MEM_TYPE=...
+Compiling module xil_defaultlib.mlp_top_CTRL_s_axi
+Compiling module xil_defaultlib.mlp_top_mul_4ns_6ns_8_1_1(NUM_ST...
+Compiling module xil_defaultlib.mlp_top
+Compiling module xil_defaultlib.misc_interface_default
+Compiling module xil_defaultlib.axi_if(ADDR_WIDTH=8,STRB_WIDTH=4...
+Compiling module xil_defaultlib.sv_module_top
+Compiling module xil_defaultlib.nodf_module_intf_default
+Compiling module xil_defaultlib.seq_loop_intf(FSM_WIDTH=22)
+Compiling module xil_defaultlib.upc_loop_intf(FSM_WIDTH=1)
+Compiling module xil_defaultlib.dataflow_monitor_1
+Compiling module xil_defaultlib.apatb_mlp_top_top
+Compiling module xil_defaultlib.glbl
+Built simulation snapshot mlp_top
+
+****** xsim v2025.1 (64-bit)
+  **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+  **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+  **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+  **** Start of session at: Wed Dec  2 11:22:54 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/mlp_top/xsim_script.tcl
+# xsim {mlp_top} -testplusarg UVM_VERBOSITY=UVM_NONE -testplusarg UVM_TESTNAME=mlp_top_test_lib -testplusarg UVM_TIMEOUT=20000000000000 -autoloadwcfg -tclbatch {mlp_top.tcl}
+Time resolution is 1 ps
+source mlp_top.tcl
+## run all
+UVM_INFO C:/Xilinx/2025.1/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO C:/Xilinx/2025.1/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18648) @ 0: reporter [NO_DPI_TSTNAME] UVM_NO_DPI defined--getting UVM_TESTNAME directly, without DPI
+UVM_INFO C:/Xilinx/2025.1/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18752) @ 0: reporter [UVMTOP] UVM testbench topology:
+---------------------------------------------------------------------------------
+Name                         Type                           Size  Value          
+---------------------------------------------------------------------------------
+uvm_test_top                 mlp_top_test_lib               -     @364           
+  top_env                    mlp_top_env                    -     @375           
+    axi_lite_CTRL            uvm_env                        -     @396           
+      item_rtr_port          uvm_analysis_port              -     @415           
+      item_wtr_port          uvm_analysis_port              -     @405           
+      master                 uvm_agent                      -     @788           
+        ardrv                uvm_driver #(REQ,RSP)          -     @1463          
+          item_read_imp      uvm_analysis_port              -     @1492          
+          rsp_port           uvm_analysis_port              -     @1482          
+          seq_item_port      uvm_seq_item_pull_port         -     @1472          
+          m_num_sent         integral                       32    'h0            
+        arsqr                axi_sequencer                  -     @1502          
+          rsp_export         uvm_analysis_export            -     @1511          
+          seq_item_export    uvm_seq_item_pull_imp          -     @1629          
+          arbitration_queue  array                          0     -              
+          lock_queue         array                          0     -              
+          num_last_reqs      integral                       32    'd1            
+          num_last_rsps      integral                       32    'd1            
+        awdrv                uvm_driver #(REQ,RSP)          -     @935           
+          item_read_imp      uvm_analysis_port              -     @964           
+          rsp_port           uvm_analysis_port              -     @954           
+          seq_item_port      uvm_seq_item_pull_port         -     @944           
+          m_num_sent         integral                       32    'h0            
+        awsqr                axi_sequencer                  -     @974           
+          rsp_export         uvm_analysis_export            -     @983           
+          seq_item_export    uvm_seq_item_pull_imp          -     @1101          
+          arbitration_queue  array                          0     -              
+          lock_queue         array                          0     -              
+          num_last_reqs      integral                       32    'd1            
+          num_last_rsps      integral                       32    'd1            
+        bdrv                 uvm_driver #(REQ,RSP)          -     @1287          
+          item_read_imp      uvm_analysis_port              -     @1316          
+          rsp_port           uvm_analysis_port              -     @1306          
+          seq_item_port      uvm_seq_item_pull_port         -     @1296          
+          m_num_sent         integral                       32    'h0            
+        bsqr                 axi_sequencer                  -     @1326          
+          rsp_export         uvm_analysis_export            -     @1335          
+          seq_item_export    uvm_seq_item_pull_imp          -     @1453          
+          arbitration_queue  array                          0     -              
+          lock_queue         array                          0     -              
+          num_last_reqs      integral                       32    'd1            
+          num_last_rsps      integral                       32    'd1            
+        rdrv                 uvm_driver #(REQ,RSP)          -     @1639          
+          item_read_imp      uvm_analysis_port              -     @1668          
+          rsp_port           uvm_analysis_port              -     @1658          
+          seq_item_port      uvm_seq_item_pull_port         -     @1648          
+          m_num_sent         integral                       32    'h0            
+        rsqr                 axi_sequencer                  -     @1678          
+          rsp_export         uvm_analysis_export            -     @1687          
+          seq_item_export    uvm_seq_item_pull_imp          -     @1805          
+          arbitration_queue  array                          0     -              
+          lock_queue         array                          0     -              
+          num_last_reqs      integral                       32    'd1            
+          num_last_rsps      integral                       32    'd1            
+        wdrv                 uvm_driver #(REQ,RSP)          -     @1111          
+          item_read_imp      uvm_analysis_port              -     @1140          
+          rsp_port           uvm_analysis_port              -     @1130          
+          seq_item_port      uvm_seq_item_pull_port         -     @1120          
+          m_num_sent         integral                       32    'h0            
+        wsqr                 axi_sequencer                  -     @1150          
+          rsp_export         uvm_analysis_export            -     @1159          
+          seq_item_export    uvm_seq_item_pull_imp          -     @1277          
+          arbitration_queue  array                          0     -              
+          lock_queue         array                          0     -              
+          num_last_reqs      integral                       32    'd1            
+          num_last_rsps      integral                       32    'd1            
+      monitor                uvm_monitor                    -     @610           
+        item_ar2r_port       uvm_analysis_port              -     @679           
+        item_ar_port         uvm_analysis_port              -     @649           
+        item_aw2b_port       uvm_analysis_port              -     @669           
+        item_aw_port         uvm_analysis_port              -     @619           
+        item_b_port          uvm_analysis_port              -     @639           
+        item_r_port          uvm_analysis_port              -     @659           
+        item_w_port          uvm_analysis_port              -     @629           
+        checks_enable        integral                       1     'h1            
+        coverage_enable      integral                       1     'h1            
+      state                  axi_state                      -     @689           
+        ar2r_imp             uvm_analysis_imp_ar2r          -     @758           
+        ar_imp               uvm_analysis_imp_ar            -     @728           
+        aw2b_imp             uvm_analysis_imp_aw2b          -     @748           
+        aw_imp               uvm_analysis_imp_aw            -     @698           
+        b_imp                uvm_analysis_imp_b             -     @718           
+        item_rtr_port        uvm_analysis_port              -     @778           
+        item_wtr_port        uvm_analysis_port              -     @768           
+        r_imp                uvm_analysis_imp_r             -     @738           
+        w_imp                uvm_analysis_imp_w             -     @708           
+        avg_rate             integral                       32    'h0            
+        exp_rate             integral                       32    'h0            
+        win_size             integral                       32    'h0            
+        bqnum_for_slaseq     integral                       32    'h0            
+        rq_from_model_num    integral                       32    'h0            
+      vsqr                   axi_virtual_sequencer          -     @797           
+        rsp_export           uvm_analysis_export            -     @806           
+        seq_item_export      uvm_seq_item_pull_imp          -     @924           
+        arbitration_queue    array                          0     -              
+        lock_queue           array                          0     -              
+        num_last_reqs        integral                       32    'd1            
+        num_last_rsps        integral                       32    'd1            
+      cfg                    axi_cfg                        -     @390           
+        has_checker          integral                       1     'h1            
+        has_coverage         integral                       1     'h1            
+        id_num               integral                       32    'h1            
+        reset_level          reset_level_enum               32    RESET_LEVEL_LOW
+        drv_type             drv_type_enum                  32    MASTER         
+        write_latency_mode   latency_mode_enum              32    CHANNEL_FIRST  
+        read_latency_mode    latency_mode_enum              32    CHANNEL_FIRST  
+        clatency             axi_latency                    -     @391           
+          wr_latency         integral                       32    'h0            
+          rd_latency         integral                       32    'h0            
+    mlp_top_virtual_sqr      mlp_top_virtual_sequencer      -     @467           
+      rsp_export             uvm_analysis_export            -     @476           
+      seq_item_export        uvm_seq_item_pull_imp          -     @594           
+      arbitration_queue      array                          0     -              
+      lock_queue             array                          0     -              
+      num_last_reqs          integral                       32    'd1            
+      num_last_rsps          integral                       32    'd1            
+    refm                     mlp_top_reference_model        -     @425           
+      trans_num_idx          integral                       32    'h0            
+    subsys_mon               mlp_top_subsystem_monitor      -     @438           
+      CTRL_rtr_imp           uvm_analysis_imp_axi_rtr_CTRL  -     @457           
+      CTRL_wtr_imp           uvm_analysis_imp_axi_wtr_CTRL  -     @447           
+      scbd                   mlp_top_scoreboard             -     @1892          
+        refm                 mlp_top_reference_model        -     @425           
+          trans_num_idx      integral                       32    'h0            
+    refm                     mlp_top_reference_model        -     @425           
+    mlp_top_virtual_sqr      mlp_top_virtual_sequencer      -     @467           
+    mlp_top_cfg              mlp_top_config                 -     @389           
+      CTRL_cfg               axi_cfg                        -     @390           
+        has_checker          integral                       1     'h1            
+        has_coverage         integral                       1     'h1            
+        id_num               integral                       32    'h1            
+        reset_level          reset_level_enum               32    RESET_LEVEL_LOW
+        drv_type             drv_type_enum                  32    MASTER         
+        write_latency_mode   latency_mode_enum              32    CHANNEL_FIRST  
+        read_latency_mode    latency_mode_enum              32    CHANNEL_FIRST  
+        clatency             axi_latency                    -     @391           
+          wr_latency         integral                       32    'h0            
+          rd_latency         integral                       32    'h0            
+      check_ena              integral                       32    'h0            
+      cover_ena              integral                       32    'h0            
+---------------------------------------------------------------------------------
+
+UVM_INFO C:/Xilinx/2025.1/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+////////////////////////////////////////////////////////////////////////////////////
+// Inter-Transaction Progress: Completed Transaction / Total Transaction
+// Intra-Transaction Progress: Measured Latency / Latency Estimation * 100%
+//
+// RTL Simulation : "Inter-Transaction Progress" ["Intra-Transaction Progress"] @ "Simulation Time"
+////////////////////////////////////////////////////////////////////////////////////
+// RTL Simulation : 0 / 20 [0.00%] @ "125000"
+// RTL Simulation : 1 / 20 [100.00%] @ "205225000"
+// RTL Simulation : 2 / 20 [100.00%] @ "410255000"
+// RTL Simulation : 3 / 20 [100.00%] @ "615195000"
+// RTL Simulation : 4 / 20 [100.00%] @ "820135000"
+// RTL Simulation : 5 / 20 [100.00%] @ "1025105000"
+// RTL Simulation : 6 / 20 [100.00%] @ "1230045000"
+// RTL Simulation : 7 / 20 [100.00%] @ "1434985000"
+// RTL Simulation : 8 / 20 [100.00%] @ "1639955000"
+// RTL Simulation : 9 / 20 [100.00%] @ "1844925000"
+// RTL Simulation : 10 / 20 [100.00%] @ "2049925000"
+// RTL Simulation : 11 / 20 [100.00%] @ "2254955000"
+// RTL Simulation : 12 / 20 [100.00%] @ "2459925000"
+// RTL Simulation : 13 / 20 [100.00%] @ "2664985000"
+// RTL Simulation : 14 / 20 [100.00%] @ "2869985000"
+// RTL Simulation : 15 / 20 [100.00%] @ "3074955000"
+// RTL Simulation : 16 / 20 [100.00%] @ "3279865000"
+// RTL Simulation : 17 / 20 [100.00%] @ "3484865000"
+// RTL Simulation : 18 / 20 [100.00%] @ "3689835000"
+// RTL Simulation : 19 / 20 [100.00%] @ "3894865000"
+// RTL Simulation : 20 / 20 [100.00%] @ "4099835000"
+////////////////////////////////////////////////////////////////////////////////////
+$finish called at time : 4099965 ns : File "C:/Xilinx/2025.1/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 18699
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:08 . Memory (MB): peak = 194.102 ; gain = 0.000
+## quit
+INFO: [Common 17-206] Exiting xsim at Wed Dec  2 11:23:06 2026...
+INFO: [COSIM 212-316] Starting C post checking ...
+input_t  <16,2>
+w1_t     <6,2>
+w2_t     <6,3>
+acc1_t   <32,7>
+NL_inp   <16,4>
+NL_out   <16,4>
+Accuracy: 18/20 = 90.00%
+RESULT,baseline,20,18,90.00
+INFO: [COSIM 212-1000] *** C/RTL co-simulation finished: PASS ***
+INFO: [HLS 200-2161] Finished Command cosim_design Elapsed time: 00:03:29; Allocated memory: 12.059 MB.
+INFO: [HLS 200-1510] Running: export_design -format ip_catalog 
+INFO: [HLS 200-1915] Writing HLS config ini file C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls_config.cfg
+INFO: [IMPL 213-8] Exporting RTL as a Vivado IP.
+
+****** Vivado v2025.1 (64-bit)
+  **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+  **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+  **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+  **** Start of session at: Wed Dec  2 11:23:15 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source run_ippack.tcl -notrace
+INFO: calling package_hls_ip ip_types=vitis sysgen json_file=C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/hls_data.json outdir=C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/impl/ip srcdir=C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls ippack_options_dict= ippack_options_dict=
+INFO: Copied 1 ipmisc file(s) to C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/impl/ip/misc
+INFO: Copied 24 verilog file(s) to C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/impl/ip/hdl/verilog
+INFO: Copied 20 vhdl file(s) to C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/impl/ip/hdl/vhdl
+INFO: Copied 10 swdriver file(s) to C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/impl/ip/drivers
+ipx::create_core: Time (s): cpu = 00:00:17 ; elapsed = 00:00:13 . Memory (MB): peak = 502.789 ; gain = 206.000
+INFO: Import ports from HDL: C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/impl/ip/hdl/vhdl/mlp_top.vhd (mlp_top)
+INFO: Add axi4lite interface s_axi_CTRL
+INFO: Add clock interface ap_clk
+INFO: Add reset interface ap_rst_n
+INFO: Add interrupt interface interrupt
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/Xilinx/2025.1/Vivado/data/ip'.
+INFO: Calling post_process_vitis to specialize IP
+INFO: Calling post_process_sysgen to specialize IP
+Generating sysgen info xml from json file
+INFO: Created IP C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/impl/ip/component.xml
+INFO: Created IP archive C:/Ad_comp_arch/lab6/lab6_q2/runs/w6/hls/hls/impl/ip/xilinx_com_hls_mlp_top_1_0.zip
+INFO: [Common 17-206] Exiting Vivado at Wed Dec  2 11:23:41 2026...
+INFO: [HLS 200-802] Generated output file hls/hls/impl/export.zip
+INFO: [HLS 200-2161] Finished Command export_design Elapsed time: 00:00:32; Allocated memory: 0.000 MB.
+INFO: [HLS 200-112] Total CPU user time: 9 seconds. Total CPU system time: 10 seconds. Total elapsed time: 487.528 seconds; peak allocated memory: 258.691 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 8m 12s
+INFO: [vitis-run 60-1662] Stopping dispatch session having empty uuid.

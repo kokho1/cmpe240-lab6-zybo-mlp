@@ -1,0 +1,18 @@
+INFO: [SIM 2] *************** CSIM start ***************
+INFO: [SIM 4] CSIM will launch CLANG as the compiler.
+   Compiling ../../../../../src/tb_precision.cpp in debug mode
+   Compiling ../../../../../src/wrapper.cpp in debug mode
+   Compiling ../../../../../src/mlp1.cpp in debug mode
+   Compiling ../../../../../src/activation.cpp in debug mode
+   Generating csim.exe
+input_t  <2,2>
+w1_t     <16,2>
+w2_t     <16,3>
+acc1_t   <32,7>
+NL_inp   <16,4>
+NL_out   <16,4>
+Accuracy: 4600/5000 = 92.00%
+RESULT,baseline,5000,4600,92.00
+PASS
+INFO: [SIM 1] CSim done with 0 errors.
+INFO: [SIM 3] *************** CSIM finish ***************
