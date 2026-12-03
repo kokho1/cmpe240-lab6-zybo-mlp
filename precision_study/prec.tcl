@@ -1,10 +1,4 @@
-# Precision study, one line per design point:
-#   xtclsh prec.tcl <family> <width> [hls|board]
-#     family: input | weight | acc | act      (only that family changes, the rest stays default)
-#     hls   = accuracy + synthesis only (~10 min), board = full build and run on the Zybo
-#   e.g.  xtclsh prec.tcl weight 8          ->  runs/w8,   -DW1_W=8 -DW2_W=8
-#         xtclsh prec.tcl acc 11 hls        ->  runs/acc11, -DACC_W=11 -DACC_I=7
-#         xtclsh prec.tcl base              ->  runs/base,  original widths
+# xtclsh prec.tcl input|weight|acc|act <width> [hls|board]   |   xtclsh prec.tcl base [hls|board]
 
 lassign $argv fam w mode
 switch -- $fam {

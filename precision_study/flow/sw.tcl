@@ -1,8 +1,4 @@
-# Vitis stage: platform + standalone BSP (xsct), then the bare-metal app (one gcc call)
 # xsct flow/sw.tcl <name>
-# xsct 2025.1 still creates platforms, but its "app build" no longer passes the BSP paths,
-# so the app is compiled directly against the generated BSP.
-# The -D names and flow/compat map the Vitis (SDT) BSP names used in main.c to the xsct BSP.
 
 set root [file normalize [file join [file dirname [info script]] ..]]
 set name [lindex $argv 0]
@@ -13,7 +9,7 @@ setws $run/ws
 platform create -name plat -hw $run/$name.xsa -os standalone -proc ps7_cortexa9_0 -out $run/ws
 platform write
 platform generate
-app create -name app -platform plat -domain standalone_domain -template {Empty Application(C)}   ;# for lscript.ld
+app create -name app -platform plat -domain standalone_domain -template {Empty Application(C)}
 
 set bsp $run/ws/plat/export/plat/sw/plat/standalone_domain
 set gcc $env(XILINX_VITIS)/gnu/aarch32/nt/gcc-arm-none-eabi/bin/arm-none-eabi-gcc.exe

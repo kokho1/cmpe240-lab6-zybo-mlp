@@ -1,24 +1,12 @@
-# One design point through the whole flow: HLS -> golden -> Vivado -> Vitis (-> board)
-#
-#   xtclsh flow.tcl <name> "<flags>" [hls|board]
-#   xtclsh flow.tcl board <name>
-#   xtclsh flow.tcl app <name> [xsa]      program only: sw/src/main.c on an existing XSA
-#                                         e.g.  xtclsh flow.tcl app w8 vivado/mlp_w8.xsa
-#
-#   e.g.  xtclsh flow.tcl act9 "-DACT_W=9 -DACT_IN_W=9"
-#         xtclsh flow.tcl w6   "-DW1_W=6 -DW2_W=6" hls
-#   hls   = stop after HLS (csim accuracy + synthesis report)
-#   board = after the build, program the Zybo and run (serial terminal open first)
-# Stage scripts are in flow/ and can be run alone. Results and logs: runs/<name>/
-# (xtclsh = C:\Xilinx\2025.1\Vivado\bin\xtclsh.bat)
+# xtclsh flow.tcl <name> "<flags>" [hls|board]   |   xtclsh flow.tcl board <name>   |   xtclsh flow.tcl app <name> [xsa]
 
 set root [file normalize [file dirname [info script]]]
-set bin  [expr {[info exists env(XILINX_VIVADO)] ? [file dirname [file normalize $env(XILINX_VIVADO)]] : "C:/Xilinx/2025.1"}]   ;# from settings64.bat
+set bin  [expr {[info exists env(XILINX_VIVADO)] ? [file dirname [file normalize $env(XILINX_VIVADO)]] : "C:/Xilinx/2025.1"}]
 cd $root
 
 proc grab {pat log} {
     set h [open $log]; set lines [split [read $h] \n]; close $h
-    return "   [lsearch -inline -glob $lines "${pat}*"]"   ;# first match = csim (5000 images)
+    return "   [lsearch -inline -glob $lines "${pat}*"]"
 }
 
 proc stage {title log args} {
@@ -41,13 +29,12 @@ if {[lindex $argv 0] eq "board"} {
     exit
 }
 
-# program only: current sw/src/main.c on existing hardware (XSA), no HLS/Vivado
 if {[lindex $argv 0] eq "app"} {
     lassign $argv - name xsa
     set run [file join $root runs $name]
     file mkdir $run/sw
     if {$xsa ne ""} { file copy -force $xsa $run/$name.xsa }
-    exec cmd /c $bin/Vivado/bin/xtclsh.bat flow/golden.tcl $name     ;# main.c + test_data.h
+    exec cmd /c $bin/Vivado/bin/xtclsh.bat flow/golden.tcl $name
     file delete -force $run/app.elf
     stage "Vitis platform + app ($name)" $run/sw.log $bin/Vitis/bin/xsct.bat flow/sw.tcl $name
     if {![file exists $run/app.elf]} { error "no app.elf, see $run/sw.log" }
@@ -59,7 +46,7 @@ set name  [lindex $argv 0]
 set rest  [lrange $argv 1 end]
 set mode  [expr {[lindex $rest end] in {hls board} ? [lindex $rest end] : ""}]
 if {$mode ne ""} { set rest [lrange $rest 0 end-1] }
-set flags [string trim [join $rest] {" }]   ;# flags may arrive quoted or split by cmd
+set flags [string trim [join $rest] {" }]
 set run   [file join $root runs $name]
 file mkdir $run
 

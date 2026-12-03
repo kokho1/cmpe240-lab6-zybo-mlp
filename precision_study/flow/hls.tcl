@@ -1,6 +1,4 @@
-# HLS stage: csim (5000 images) + csynth + cosim (20) + IP export
-# run from runs/<name>:  vitis-run --mode hls --tcl ../../flow/hls.tcl   (PT_FLAGS set by run_all.tcl)
-# (start the tool in that folder; a cd inside the session breaks cosim's testbench step)
+# vitis-run --mode hls --tcl ../../flow/hls.tcl   (from runs/<name>, flags in PT_FLAGS; started by flow.tcl)
 
 set root  [file normalize [file join [file dirname [info script]] ..]]
 set flags $::env(PT_FLAGS)

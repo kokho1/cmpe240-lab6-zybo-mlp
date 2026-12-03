@@ -1,6 +1,4 @@
-# Golden stage: csim predictions + test set -> runs/<name>/sw/test_data.h
 # xtclsh flow/golden.tcl <name>
-# Same layout as sw/make_test_data.py, but written per design point so sw/src is never touched.
 
 set root [file normalize [file join [file dirname [info script]] ..]]
 set name [lindex $argv 0]
@@ -17,7 +15,7 @@ proc rows {l w} {
 set pix  [nums $root/src/x_test.dat]
 set lab  [lrange [nums $root/src/y_test.dat] 0 [expr {$n-1}]]
 set pf   $run/hls/hls/csim/build/preds_baseline.txt
-set have [file exists $pf]                          ;# no csim yet (app-only build): no golden check
+set have [file exists $pf]
 set gold [expr {$have ? [lrange [nums $pf] 0 [expr {$n-1}]] : [lrepeat $n 0]}]
 if {[llength $gold] != $n} { error "need $n csim predictions, got [llength $gold]" }
 
