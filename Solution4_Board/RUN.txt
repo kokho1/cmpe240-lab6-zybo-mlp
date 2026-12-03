@@ -9,6 +9,6 @@ This is the AXI-Lite design with 56 input lanes, 5 output-layer lanes and dual-p
 
        xsdb run_board.tcl sol4
 
-5. Watch the PuTTY window for the results and the final done message. The reference result is 4,600 correct out of 5,000 images (92%). Record the timing and throughput printed by your board.
+5. Watch the PuTTY window for the results and the final done message. The reference result is 4,600 correct out of 5,000 images (92%). The UART banner reads "MLP AXI-Lite benchmark (5000 images)". The summary shows C-simulation matches, average packing/write/compute/read times, total microseconds per image and images per second. Throughput covers pixel packing through reading the digit. UART print time is excluded.
 
 The script programs the bitstream, initializes the processing system, and starts the ARM executable. Keep the extracted directories together. The XSA is included for opening the hardware platform in Vitis. Running the prebuilt application only requires the BIT, initialization Tcl, ELF and launcher.

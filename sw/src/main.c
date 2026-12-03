@@ -18,18 +18,19 @@
 
 double to_us(XTime ticks)
 {
-    return (double)ticks * 1000000.0 / COUNTS_PER_SECOND;
+    return (double)ticks * 1000000.0 / (double)(COUNTS_PER_SECOND);
 }
 
 int main(void)
 {
     unsigned int words[IMAGE_WORDS];
     int correct = 0;
+    int reference_matches = 0;
     XTime start, packed, image_sent, done, end;
-    XTime sum_write = 0, sum_compute = 0, sum_total = 0;
+    XTime sum_pack = 0, sum_write = 0, sum_compute = 0, sum_read = 0, sum_total = 0;
 
     Xil_Out32(TIMER_CTRL, 1);
-    printf("\r\n=== MLP on Zybo Z7-10 ===\r\n");
+    printf("\r\nMLP AXI-Lite benchmark (%d images)\r\n", N_IMG);
 
     for (int i = 0; i < N_IMG; i++) {
         XTime_GetTime(&start);
@@ -65,20 +66,34 @@ int main(void)
         if (pred == test_label[i])
             correct++;
 
+        if (HAVE_GOLDEN && pred == golden_pred[i])
+            reference_matches++;
+
+        sum_pack += packed - start;
+        sum_read += end - done;
         sum_write += image_sent - packed;
         sum_compute += done - image_sent;
         sum_total += end - start;
 
-        if (i < 5)
+        if (i == 0)
             printf("img %d: label %d, pred %u\r\n", i, test_label[i], pred);
     }
 
-    printf("\r\nImages tested : %d\r\n", N_IMG);
-    printf("Correct       : %d\r\n", correct);
-    printf("Accuracy      : %.2f %%\r\n", 100.0 * correct / N_IMG);
-    printf("Avg writes    : %.3f us\r\n", to_us(sum_write) / N_IMG);
-    printf("Avg compute   : %.3f us\r\n", to_us(sum_compute) / N_IMG);
-    printf("Avg total     : %.3f us\r\n", to_us(sum_total) / N_IMG);
+    printf("Accuracy: %d/%d (%.2f%%)\r\n", correct, N_IMG, 100.0 * correct / N_IMG);
+    if (HAVE_GOLDEN)
+        printf("Match C simulation: %d/%d\r\n", reference_matches, N_IMG);
+
+    if (sum_total == 0) {
+        printf("Timer did not advance. Timing and throughput unavailable.\r\n");
+        return 1;
+    }
+
+    double avg_total_us = to_us(sum_total) / N_IMG;
+    printf("Average us/image: pack %.3f | AXI writes %.3f | compute %.3f | read %.3f\r\n",
+           to_us(sum_pack) / N_IMG, to_us(sum_write) / N_IMG,
+           to_us(sum_compute) / N_IMG, to_us(sum_read) / N_IMG);
+    printf("Total: %.3f us/image\r\n", avg_total_us);
+    printf("Throughput: %.1f images/s\r\n", 1000000.0 / avg_total_us);
     printf("=== done ===\r\n");
     return 0;
 }
