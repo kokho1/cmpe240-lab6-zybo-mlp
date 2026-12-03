@@ -4,7 +4,7 @@ import tempfile
 import subprocess
 
 here = Path(__file__).resolve().parent
-original = Path.home() / "Downloads/lab6_source_files/lab6_q2/lab6_q2/ddr/hls/sim"
+original = here.parent / "ddr/hls/sim"
 with tempfile.TemporaryDirectory(prefix="q3-xsim-") as tmp:
     work = Path(tmp) / "verilog"
     shutil.copytree(original / "verilog", work)

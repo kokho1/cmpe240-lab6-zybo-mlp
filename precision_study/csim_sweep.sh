@@ -1,12 +1,7 @@
 #!/bin/bash
-# CMPE 240 Lab 6 - quick C-simulation precision sweep of the given Solution 1 (mlp_top).
-# One type family at a time; everything else at the original widths.
-# Same sources and testbench as the Vitis HLS component (tb_precision.cpp, all 5000 images);
-# g++ + Xilinx ap_fixed headers give bit-identical results to Vitis csim.
-#
-# Usage (Git Bash, from the lab6_q2 folder):   bash csim_sweep.sh
-# Output: csim_sweep/results.csv  and  csim_sweep/logs/<point>.txt
+# Run from precision_study with g++ and the Vitis headers (see README.md).
 
+set -eu
 cd "$(dirname "$0")"
 INC="${XILINX_VITIS:?Load the Vitis environment first}/include"
 OUT=csim_sweep
@@ -55,9 +50,10 @@ for p in "${POINTS[@]}"; do
   echo "=== $name  ($flags)"
   g++ -O2 -w $flags -DSWEEP_REPORT_ONLY -I"$INC" -Isrc \
       src/tb_precision.cpp src/mlp1.cpp src/activation.cpp src/wrapper.cpp \
-      -o $OUT/run/tb_$name.exe || { echo "compile failed: $name"; continue; }
+      -o $OUT/run/tb_$name.exe
   ( cd $OUT/run && ./tb_$name.exe > ../logs/$name.txt 2>&1 && mv preds_baseline.txt ../logs/preds_$name.txt )
   r=$(grep '^RESULT,' $OUT/logs/$name.txt)
+  [[ "$r" == RESULT,*,5000,*,* ]] || { echo "Missing 5000-image result for $name" >&2; exit 1; }
   correct=$(echo "$r" | cut -d, -f4); acc=$(echo "$r" | cut -d, -f5)
   drop=$(awk -v a="$acc" 'BEGIN{printf "%.2f", 92.00-a}')
   verdict=$(awk -v d="$drop" 'BEGIN{print (d>1.0)?"FAIL":"PASS"}')
@@ -65,4 +61,4 @@ for p in "${POINTS[@]}"; do
   echo "    $acc %   drop $drop   $verdict"
   rm -f $OUT/run/tb_$name.exe
 done
-echo; column -s, -t < $OUT/results.csv
+echo "Results: $OUT/results.csv"

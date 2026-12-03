@@ -14,11 +14,6 @@ repeated from them.
 | `sw/main.c` | ARM application. Uses `../sw/src/test_data.h` (5,000 test images and labels). |
 | `screenshots/` | Block design, UART output of each solution, latency vs DSP plot |
 
-Change to the shared sources (`../src`): each design now includes its own weights file.
-`mlp1.cpp` and `mlp2.cpp` include `weights.h`; `mlp3.cpp` includes only `weights3.h`, which
-now also holds the biases `b1` and `b2`. `mlp.h` no longer includes `weights.h`. The network
-and the results are unchanged, and `mlp4.cpp` and `wrapper_ddr.cpp` still compile.
-
 ## Steps to reproduce (for solution N = 1, 2 or 3)
 
 ### 1. HLS IP (Vitis)

@@ -5,8 +5,13 @@ set root [file normalize [file join [file dirname [info script]] ..]]
 set name [lindex $argv 0]
 set run  [file join $root runs $name]
 
-set bit  [lindex [glob $run/ws/plat/hw/*.bit] 0]           ;# both come from the XSA
-set init $run/ws/plat/hw/ps7_init.tcl
+set bit $run/board.bit
+set init $run/ps7_init.tcl
+if {![file isfile $bit]} {
+    # Earlier XSCT builds kept these files under the platform.
+    set bit [lindex [glob $run/ws/plat/hw/*.bit] 0]
+    set init $run/ws/plat/hw/ps7_init.tcl
+}
 set elf  $run/app.elf
 
 connect

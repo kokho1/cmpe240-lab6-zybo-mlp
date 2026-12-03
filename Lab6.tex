@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{booktabs,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\repo}{https://github.com/kokho1/cmpe240-lab6-zybo-mlp}
+\begin{document}
+{\small CMPE 240 \hfill Lab 6}\\[4pt]
+{\LARGE Accelerating an MNIST MLP on the Zybo Z7-10}
+
+\section*{1. Baseline on the board}
+Each image has 784 pixels. The ARM set pixels at or above 128 to one, packed them into 25 words, and wrote the words to the FPGA over AXI-Lite. The FPGA ran both layers (25 hidden neurons and 10 outputs) using weights stored on chip. The ARM waited for the done bit and read back the digit.
+
+Solution 1 classified 4,600 of 5,000 images correctly in C simulation and on the board. In a separate baseline test, the FPGA returned the same digit as the C model for all 5,000 images.
+
+\section*{2. Four designs at 100 MHz}
+Solution 1 used one lane in each layer. We used 16 first-layer lanes in Solution 2 and 28 in Solution 3. Both used five lanes in the output layer. In Solution 4, each of the 28 weight banks supplied two weights per cycle. That let us process two rows of 28 pixels together and cut the first layer from 700 groups to 350.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Design & HLS cycles & DSP & BRAM tiles & LUT & FF & WNS (ns)\\\midrule
+Sol 1 & 28,079 & 3 & 17.5 & 1,938 & 1,941 & 1.559\\
+Sol 2 & 2,566 & 7 & 17 & 2,576 & 3,192 & 1.349\\
+Sol 3 & 840 & 9 & 15 & 2,946 & 3,627 & 1.546\\
+Sol 4 & 504 & 9 & 15 & 3,446 & 3,713 & 1.584\\\bottomrule
+\end{tabular}
+\end{center}
+We set the HLS clock to 10 ns. In the 2025.2 rebuild, HLS estimated a 9.333 ns period for each design. DSP, BRAM, LUT, FF and worst setup slack (WNS) are post-route results. The first three rows come from the GUI builds in 2025.1.1. We used Vivado 2025.2 for the Solution 4 bitstream.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+Board run & Pack ($\mu$s) & AXI writes ($\mu$s) & Compute ($\mu$s) & Total ($\mu$s) & Images/s\\\midrule
+Sol 1 & 42.720 & 6.076 & 204.718 & 253.750 & 3,941\\
+Sol 2 & 42.800 & 6.076 & 20.635 & 69.748 & 14,337\\
+Sol 3 & 42.711 & 6.076 & 8.634 & 57.637 & 17,349.9\\
+Sol 4 & 42.673 & 6.076 & 5.365 & 54.332 & 18,405.3\\\bottomrule
+\end{tabular}
+\end{center}
+Each design classified 4,600 of 5,000 images correctly. We timed compute from the ARM start write until the first poll that saw done. Total time ran from the start of packing through the read of the predicted digit. Solutions 1 and 2 are the original GUI runs. We reran Solutions 3 and 4 on the same board with the same ARM program, built in Vitis 2025.1.1 with GCC 13.3.0 at \texttt{-O0}.
+
+\newpage
+\section*{Interpreting the timing}
+At 10 ns per cycle, HLS estimated 280.79, 25.66, 8.40 and 5.04 $\mu$s per image for Solutions 1--4. The board finished Solutions 1 and 2 earlier than their HLS maxima by 76.072 and 5.025 $\mu$s. The loop takes different paths for hidden and output neurons. RTL co-simulation gave 20,437 and 2,024 cycles (204.37 and 20.24 $\mu$s), much closer to the board. Solutions 3 and 4 took 0.234 and 0.325 $\mu$s longer than their estimates. The board timer also includes the start write and polling.
+
+\begin{center}
+{\small\textbf{HLS latency at 100 MHz and implemented DSP use}}\\[5pt]
+{\footnotesize Horizontal position gives the DSP count. The vertical scale is logarithmic.}\\
+\setlength{\unitlength}{1pt}
+\begin{picture}(320,130)
+\put(42,17){\line(1,0){240}}\put(42,17){\line(0,1){100}}
+\put(9,15){\scriptsize 100}\put(6,53){\scriptsize 1,000}\put(0,91){\scriptsize 10,000}
+\put(41,55){\line(1,0){4}}\put(41,93){\line(1,0){4}}
+\put(73,4){\scriptsize 3}\put(181,4){\scriptsize 7}\put(235,4){\scriptsize 9 DSPs}
+\put(75,110){\circle*{4}}\put(82,108){\scriptsize Sol 1}
+\put(183,71){\circle*{4}}\put(151,75){\scriptsize Sol 2}
+\put(237,52){\circle*{4}}\put(243,53){\scriptsize Sol 3}
+\put(237,44){\circle*{4}}\put(243,37){\scriptsize Sol 4}
+\end{picture}
+\end{center}
+We chose Solution 4 because it gave the shortest completion time with nine DSPs. It used 500 more LUTs than Solution 3 and the same 15 BRAM tiles. Compute time fell from 8.634 to 5.365 $\mu$s, a 37.86\% reduction.
+
+The 25 register writes cost 6.076 $\mu$s in both runs. Solution 4 was the first design where sending the words took longer than computing the digit. Packing still took about 42.7 $\mu$s on the ARM, so the whole system went from 17,349.9 to 18,405.3 images/s, a 6.08\% gain.
+
+\section*{Precision study}
+We changed one fixed-point type at a time and kept the same 5,000 images and threshold of 128. The baseline scored 92.00\%, so any score below 91.00\% failed. We tested 28 configurations in C, including the baseline, and ran five on the board.
+
+\begin{center}\small
+\begin{tabular}{lp{5.0cm}ll}
+\toprule Family & Tested widths in bits (besides baseline) & Last passing point$^*$ & First failing point\\\midrule
+Input & 8, 4, 3, 2 with 2 integer bits; also 16 with 1 integer bit & $\langle2,2\rangle$ 92.00\% & $\langle16,1\rangle$ 0.08\%\\
+Weight & 12, 10, 9, 8, 7, 6, 5 & 7 bits, 91.02\% & 6 bits, 86.50\%\\
+Accumulator & 24, 20, 16, 14, 13, 12, 11, 10 & 12 bits, 91.08\% & 11 bits, 86.96\%\\
+Activation & 14, 12, 11, 10, 9, 8, 7 & 9 bits, 91.46\% & 8 bits, 90.28\%\\\bottomrule
+\end{tabular}
+\end{center}
+{\footnotesize $^*$Among the tested configurations. For the binary input the failure came from reducing the integer range. Signed $\langle16,1\rangle$ cannot represent positive 1 exactly.}
+
+\newpage
+\section*{Precision and area}
+We used the accelerator row (\texttt{mlp\_top\_0}) in each Vivado utilization report so the counts below cover the same part of each design.
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule Board configuration & Board accuracy & LUT & FF & BRAM tiles & DSP\\\midrule
+Baseline & 92.00\% & 1,452 & 1,319 & 17.5 & 3\\
+2-bit input & 92.00\% & 1,444 & 1,297 & 17.5 & 3\\
+8-bit weights & 91.98\% & 1,408 & 1,237 & 9.5 & 3\\
+12-bit accumulator & 91.08\% & 1,379 & 1,208 & 9.5 & 3\\
+9-bit activation & 91.46\% & 1,356 & 1,235 & 17.5 & 3\\\bottomrule
+\end{tabular}
+\end{center}
+We would use 8-bit weights. They saved eight BRAM tiles and accuracy fell by only 0.02 percentage points. Seven-bit weights passed by just 0.02 points. Two-bit inputs kept the full 92.00\% because they could still represent both zero and one.
+
+\section*{3. AXI-Lite and DDR master}
+We ran Solution 1 at 100 MHz twice on the same 5,000 images with the same ARM packer. Both interfaces matched all 5,000 C predictions and got 4,600 labels right. Using the batch timer in \texttt{bench.c}, AXI-Lite took 244.266 $\mu$s/image (4,093.90 images/s). DDR took 239.438 $\mu$s/image (4,176.45 images/s).
+
+DDR saved 4.828 $\mu$s per image, a 2.02\% throughput gain. With AXI-Lite the ARM spent 6.087 $\mu$s writing 25 words. With DDR it spent 0.527 $\mu$s flushing the cache and 0.462 $\mu$s writing the buffer address. After start, the FPGA read the 100 bytes through HP0 and ran the network. That part still took 205.113 $\mu$s.
+
+For the whole design, switching to DDR added 755 LUTs (1,830 to 2,585) and 1,128 FFs (1,778 to 2,906). BRAM went from 17.5 to 17 tiles and both designs used three DSPs. The HP0 interconnect accounted for 213 LUTs and 321 FFs. The accelerator, including its AXI master, used 435 more LUTs and 648 more FFs.
+
+\textbf{Cache flush.} The ARM can finish packing while the latest words are still in its cache. HP0 reads from DDR, so the FPGA can pick up the previous contents of that buffer. We switched off \texttt{Xil\_DCacheFlushRange} in \href{https://github.com/kokho1/cmpe240-lab6-zybo-mlp/blob/bb00f41/q3_experiment/completion_tests/flush_on.c#L129-L141}{the packing loop} and kept the same bitstream. With the flush off, 4,534 predictions differed from C and only 480 labels were correct (9.60\%). Turning it back on gave zero mismatches and 92.00\% accuracy.
+
+\textbf{Polling and interrupts.} The polling loop read the status register 5,310,148 times for 5,000 images. With the done signal wired to the ARM interrupt controller, we counted one interrupt per image and zero reads in the completion loop. Both runs matched every C prediction. We measured 4,176.01 images/s with polling and 4,168.84 with interrupts. Interrupts saved the repeated reads, with a 0.17\% lower rate in this batch.
+
+\section*{Problems encountered}
+The Solution 4 board support package failed to build on the test laptop. We checked that an existing Solution 4 platform had the same XSA and \texttt{xparameters.h}, then used its headers and libraries to link a fresh ELF. An earlier ARM build also packed images faster, which made the FPGA designs hard to compare. That is why we ran Solutions 3 and 4 again with the same ARM build settings.
+
+{\small Evidence on \href{\repo/tree/nikil-dev/gui_flow}{GUI runs},
+\href{\repo/tree/nikil-dev/reports/sol4}{Sol 4 implementation}, \href{\repo/tree/nikil-dev/reports/q2_board}{paired board runs},
+\href{\repo/tree/nikil-dev/precision_study/results}{precision results} and
+\href{\repo/tree/nikil-dev/q3_experiment}{Q3 UART captures, tested sources and area reports}.}
+\end{document}

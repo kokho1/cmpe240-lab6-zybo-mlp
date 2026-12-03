@@ -1,5 +1,7 @@
 # CMPE 240 Lab 6 on the Zybo Z7-10
 
+The [lab report](Lab6.pdf) includes the board measurements, precision study and DDR comparison. [LaTeX source](Lab6.tex).
+
 Each design point (sol1 through sol4) uses the same wrapper, ARM app and scripts.
 Only `src/mlpN.cpp` differs. Solutions 3 and 4 also use `src/weights3.h`.
 
@@ -29,16 +31,15 @@ lab6_q2/
 ## Requirements
 
 - Vitis HLS, Vivado and Vitis (2025.2 per the handout).
-- **Digilent Zybo Z7-10 board files** installed in Vivado (`build_hw.tcl` stops with a message if they are missing).
+- The Tcl build reads the Digilent Zybo Z7-10 preset from the included `board_files` directory.
 - Zybo boot jumper (JP5) on **JTAG**, USB cable on the PROG/UART port.
 
 ## Build and run one design point
 
-In `cmd` (not PowerShell):
+In an AMD tools command prompt, change to the folder containing `build_point.bat`:
 
 ```
-call C:\Xilinx\<version>\Vitis\settings64.bat
-cd /d C:\CMPE240Lab\lab6_q2\lab6_q2
+cd /d "<path to your checkout>"
 build_point.bat sol1
 ```
 
@@ -98,15 +99,14 @@ t4
 - **Compute time = t3 − t2**: from the ap_start write to ap_done seen by polling. It includes the start write
   and up to one polling read after the IP finishes.
 - **Total time = t4 − t0**: binarize/pack + 25 writes + start/poll + read pred.
-- The app also prints pack, write and read times separately, the `XTime_GetTime` overhead, and min/max compute time.
-- Every prediction is compared with the C-simulation prediction (`golden_pred`). Any mismatch is printed.
 
-Expected over 5000 images: accuracy 92.00% and 5000/5000 matching C simulation, for every solution.
-
+The Q2 app checks the digit against the dataset label. It prints the calibrated timer frequency, first five predictions, accuracy, average times and throughput. The baseline reference comparison (5,000/5,000 matching C) was a separate run with the supplied application. Its output is in [board_given_main.txt](precision_study/results/base/board_given_main.txt).
 
 ## Board measurements and precision
 
-The [GUI runs](gui_flow/README.md) cover Solutions 1–3 in 2025.1.1. The [Solution 4 reports](reports/sol4/README.md) cover the 56/5 design implemented in Vivado 2025.2. For the [paired Q2 board runs](reports/q2_board), both applications used `sw/src/main.c`, Vitis 2025.1.1 and GCC 13.3.0 at `-O0`. Sol 3 took 8.634 µs from start to observed completion and 57.637 µs overall. Sol 4 took 5.365 µs and 54.332 µs respectively. Each classified 4,600 of 5,000 images correctly.
+The [GUI runs](gui_flow/README.md) cover Solutions 1–3 in 2025.1.1. The [Solution 4 reports](reports/sol4/README.md) cover the 56/5 design implemented in Vivado 2025.2. For the [paired Q2 board runs](reports/q2_board), both applications used `sw/src/main.c` at commit `bba7a88`, Vitis 2025.1.1 and GCC 13.3.0 at `-O0`. Sol 3 took 8.634 µs from start to observed completion and 57.637 µs overall. Sol 4 took 5.365 µs and 54.332 µs respectively. Each classified 4,600 of 5,000 images correctly.
+
+In a clean scripted build with 2025.2, the four C simulations gave 92.00% and the four RTL co-simulations passed (20 images each). The Solution 4 rebuild used 3,448 LUTs with 1.860 ns of setup slack. Its archived board build used 3,446 LUTs with 1.584 ns. The report uses the figures for the bitstream that ran on the board.
 
 For the four type-width sweeps and the board-tested builds, follow [precision_study/README.md](precision_study/README.md). The default fixed-point Sol 1 simulation, synthesis and co-simulation records are in [results/base](precision_study/results/base).
 
@@ -124,3 +124,5 @@ xsdb run_board.tcl ddr
 The AXI-Lite registers use GP0. The DDR wrapper reads through HP0 and sends its done interrupt to IRQ_F2P (SPI 61). The DDR block-design connections were reconstructed from the archived XSA. The [original block-design export](q3_experiment/ddr_board_design.tcl) is from Vivado 2025.1.1. Use the archived hardware for comparison with the recorded runs. Tool versions and implementation choices affect area and timing.
 
 For the paired benchmark, build both standalone platforms first. In a Windows terminal with the AMD tools loaded, set `ARM_GCC` to the full path of the installed `arm-none-eabi-gcc.exe` if it is outside PATH. From `q3_experiment`, run `python build.py`. In PowerShell run `.\measure.ps1 -Mode lite -Port COM3` and `.\measure.ps1 -Mode before -Port COM3`; replace COM3 with the board's UART port. Close PuTTY while capturing. The full-batch timer gives the reported interface throughputs. For flush-off/on and polling/interrupt runs follow [completion_tests](q3_experiment/completion_tests/README.txt). Use the same board, image set and ARM optimization level.
+
+After DDR C/RTL co-simulation, run `python q3_experiment/trace.py` with Vivado on PATH to inspect the first image. XSim shows two read bursts of 16 and 9 four-byte transfers.

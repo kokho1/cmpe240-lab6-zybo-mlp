@@ -25,7 +25,7 @@ proc stage {title log args} {
     puts "== $title"
     set t [clock seconds]
     if {[catch {exec cmd /c {*}$args > $log 2>@1} err]} {
-        if {[string match "*child process exited abnormally*" $err]} { error "$title failed, see $log" }
+        error "$title failed: $err (see $log)"
     }
     puts "   done in [expr {([clock seconds]-$t)/60}] min"
 }
@@ -49,7 +49,7 @@ if {[lindex $argv 0] eq "app"} {
     if {$xsa ne ""} { file copy -force $xsa $run/$name.xsa }
     exec cmd /c $bin/Vivado/bin/xtclsh.bat flow/golden.tcl $name     ;# main.c + test_data.h
     file delete -force $run/app.elf
-    stage "Vitis platform + app ($name)" $run/sw.log $bin/Vitis/bin/xsct.bat flow/sw.tcl $name
+    stage "Vitis platform + app ($name)" $run/sw.log $bin/Vitis/bin/vitis.bat -s [file join $root .. sw build_sw.py] precision $name
     if {![file exists $run/app.elf]} { error "no app.elf, see $run/sw.log" }
     puts "built. open the terminal (115200), then:  xtclsh flow.tcl board $name"
     exit
@@ -74,7 +74,8 @@ stage "golden predictions"   $run/golden.log $bin/Vivado/bin/xtclsh.bat flow/gol
 stage "Vivado"               $run/vivado.log $bin/Vivado/bin/vivado.bat -mode batch -nojournal \
                                              -log $run/vivado_run.log -source flow/vivado.tcl -tclargs $name
 puts [grab "$name WNS" $run/vivado.log]
-stage "Vitis platform + app" $run/sw.log     $bin/Vitis/bin/xsct.bat flow/sw.tcl $name
+file delete -force $run/app.elf
+stage "Vitis platform + app" $run/sw.log     $bin/Vitis/bin/vitis.bat -s [file join $root .. sw build_sw.py] precision $name
 if {![file exists $run/app.elf]} { error "no app.elf, see $run/sw.log" }
 
 if {$mode eq "board"} {

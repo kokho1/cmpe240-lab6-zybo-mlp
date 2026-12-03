@@ -17,6 +17,9 @@ app create -name app -platform plat -domain standalone_domain -template {Empty A
 
 set bsp $run/ws/plat/export/plat/sw/plat/standalone_domain
 set gcc $env(XILINX_VITIS)/gnu/aarch32/nt/gcc-arm-none-eabi/bin/arm-none-eabi-gcc.exe
+if {![file isfile $gcc]} {
+    set gcc [file join [file dirname $env(XILINX_VITIS)] gnu aarch32 nt gcc-arm-none-eabi bin arm-none-eabi-gcc.exe]
+}
 exec $gcc -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -O0 -g3 \
     -DXPAR_CPU_CORE_CLOCK_FREQ_HZ=XPAR_CPU_CORTEXA9_CORE_CLOCK_FREQ_HZ \
     -DXPAR_MLP_TOP_0_BASEADDR=XPAR_MLP_TOP_0_S_AXI_CTRL_BASEADDR \
