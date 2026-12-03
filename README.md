@@ -1,6 +1,6 @@
 # CMPE 240 Lab 6 on the Zybo Z7-10
 
-The [lab report](Lab6.pdf) includes the board measurements, precision study and DDR comparison. [LaTeX source](Lab6.tex).
+The [lab report](report.pdf) includes the board measurements, precision study and DDR comparison. [LaTeX source](Lab6.tex).
 
 Each design point (sol1 through sol4) uses the same wrapper, ARM app and scripts.
 Only `src/mlpN.cpp` differs. Solutions 3 and 4 also use `src/weights3.h`.
