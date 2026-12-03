@@ -8,7 +8,7 @@
 # Output: csim_sweep/results.csv  and  csim_sweep/logs/<point>.txt
 
 cd "$(dirname "$0")"
-INC="C:/Xilinx/2025.1/Vitis/include"
+INC="${XILINX_VITIS:?Load the Vitis environment first}/include"
 OUT=csim_sweep
 mkdir -p $OUT/logs $OUT/run
 cp src/x_test.dat src/y_test.dat $OUT/run/

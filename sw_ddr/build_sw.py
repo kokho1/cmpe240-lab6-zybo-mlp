@@ -1,9 +1,9 @@
 # CMPE 240 Lab 6 - Vitis 2025.x build of the platform and the bare-metal app for one design point
 #
-# Usage (from the lab6_q2 folder, after vivado/build_hw.tcl made vivado/sol1.xsa):
-#   vitis -s sw/build_sw.py sol1
+# Usage (from the lab6_q2 folder, after vivado/build_hw.tcl made vivado/ddr.xsa):
+#   vitis -s sw_ddr/build_sw.py ddr
 #
-# Output: vitis_ws_sol1/app_sol1/build/app_sol1.elf
+# Output: vitis_ws_ddr/app_ddr/build/app_ddr.elf
 
 import os
 import sys
@@ -11,10 +11,10 @@ import shutil
 import stat
 import vitis
 
-sol = sys.argv[1] if len(sys.argv) > 1 else "sol1"
+sol = sys.argv[1] if len(sys.argv) > 1 else "ddr"
 root = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 xsa = os.path.join(root, "vivado", sol + ".xsa")
-src = os.path.join(root, "sw", "src")
+src = os.path.join(root, "sw_ddr", "src")
 ws = os.path.join(root, "vitis_ws_" + sol)
 
 if not os.path.exists(xsa):
@@ -53,7 +53,7 @@ app = client.create_app_component(
     domain=domain,
     template="empty_application",
 )
-app.import_files(from_loc=src, files=["main.c", "test_data.h"], dest_dir_in_cmp="src")
+app.import_files(from_loc=src, files=["main.c", "test_data.h", "xmlp_top_hw.h"], dest_dir_in_cmp="src")
 app.build()
 
 elf = os.path.join(ws, app_name, "build", app_name + ".elf")

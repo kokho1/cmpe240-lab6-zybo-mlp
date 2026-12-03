@@ -53,10 +53,14 @@ if {$ipdef eq ""} {
 }
 create_bd_cell -type ip -vlnv [get_property VLNV $ipdef] mlp_top_0
 
-# The ARM controls the MLP through GP0.
-apply_bd_automation -rule xilinx.com:bd_rule:axi4 \
-    -config {Master "/ps7/M_AXI_GP0" Clk "Auto"} \
-    [get_bd_intf_pins mlp_top_0/s_axi_CTRL]
+if {$sol eq "ddr"} {
+    source [file join $root vivado connect_ddr.tcl]
+} else {
+    # The ARM controls the MLP through GP0.
+    apply_bd_automation -rule xilinx.com:bd_rule:axi4 \
+        -config {Master "/ps7/M_AXI_GP0" Clk "Auto"} \
+        [get_bd_intf_pins mlp_top_0/s_axi_CTRL]
+}
 
 # The ARM app uses this base address.
 assign_bd_address

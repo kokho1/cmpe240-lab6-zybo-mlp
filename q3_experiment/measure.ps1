@@ -9,7 +9,7 @@ $capture = Join-Path $PSScriptRoot ("uart-{0}-{1}.txt" -f $Mode,(Get-Date -Forma
 try {
     $uart.Open()
     $uart.DiscardInBuffer()
-    & 'C:/Xilinx/2025.1.1/Vitis/bin/xsdb.bat' "$PSScriptRoot/board.tcl" $Mode
+    & xsdb.bat "$PSScriptRoot/board.tcl" $Mode
     if ($LASTEXITCODE) {throw "XSDB failed"}
     $end = (Get-Date).AddSeconds(90)
     do {

@@ -1,10 +1,11 @@
 from pathlib import Path
 import subprocess
 import hashlib
+import os
 
 here = Path(__file__).resolve().parent
-lab = Path.home() / "Downloads/lab6_source_files/lab6_q2/lab6_q2"
-gcc = Path("C:/Xilinx/2025.1.1/Vitis/gnu/aarch32/nt/gcc-arm-none-eabi/bin/arm-none-eabi-gcc.exe")
+lab = here.parent
+gcc = os.environ.get("ARM_GCC", "arm-none-eabi-gcc")
 for mode, platform, optimize in [("lite", "sol1", 0), ("before", "ddr", 0), ("after", "ddr", 1)]:
     ws = lab / f"vitis_ws_{platform}"
     app = ws / f"app_{platform}" / "src"

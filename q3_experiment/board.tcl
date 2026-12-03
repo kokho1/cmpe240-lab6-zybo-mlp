@@ -1,5 +1,5 @@
 set here [file dirname [file normalize [info script]]]
-set lab [file normalize [file join $::env(USERPROFILE) Downloads lab6_source_files lab6_q2 lab6_q2]]
+set lab [file normalize [file join $here ..]]
 set mode [lindex $argv 0]
 if {$mode ni {lite before after}} {error "Use lite, before or after"}
 set sol [expr {$mode eq "lite" ? "sol1" : "ddr"}]
